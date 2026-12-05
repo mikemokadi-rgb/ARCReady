@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { AssessmentPage } from './pages/AssessmentPage';
-import { ServicesPage } from './pages/ServicesPage';
+import { AgentsPage } from './pages/AgentsPage';
+import { HealthCheck } from './pages/tools/HealthCheck';
 import { PricingPage } from './pages/PricingPage';
 import { WhatYouNeedPage } from './pages/WhatYouNeedPage';
 import { HowWeWorkPage } from './pages/HowWeWorkPage';
@@ -33,7 +34,9 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services" element={<Navigate to="/pricing#services" replace />} />
+          <Route path="/agents" element={<AgentsPage />} />
+          <Route path="/health-check" element={<HealthCheck />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/what-you-need" element={<WhatYouNeedPage />} />
           <Route path="/how-we-work" element={<HowWeWorkPage />} />

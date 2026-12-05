@@ -2,7 +2,7 @@
 // Prices in ZAR, excluding VAT. Keep copy free of em-dashes.
 
 export const CALENDLY_URL = 'https://calendly.com/michael-arcready/30min';
-export const HEALTH_CHECK_URL = 'https://arcready-itgc.vercel.app';
+export const HEALTH_CHECK_URL = '/health-check';
 export const CONTACT_EMAIL = 'hello@arcready.co.za';
 
 export const symptoms = [
@@ -60,7 +60,6 @@ export const serviceGroups = [
         outcome: 'A first view of your gaps, at no cost.',
         price: 'Free',
         href: HEALTH_CHECK_URL,
-        external: true,
       },
       {
         code: 'E1',
@@ -312,9 +311,9 @@ export const tools = [
     slug: 'health-check',
     name: 'ITGC Health Check',
     line: 'Entry: ITGC Diagnostic',
-    blurb: 'Score your IT general controls in a few minutes.',
+    blurb: 'Twelve questions, about five minutes. Score your IT general controls and download a report.',
     href: HEALTH_CHECK_URL,
-    external: true,
+    refKey: 'health',
   },
   {
     slug: 'access-review-calculator',
@@ -322,6 +321,7 @@ export const tools = [
     line: 'User Access Review agent',
     blurb: 'See what a manual access review really costs you each year.',
     href: '/tools/access-review-calculator',
+    refKey: 'accessReview',
   },
   {
     slug: 'repeat-findings-test',
@@ -329,6 +329,7 @@ export const tools = [
     line: 'Operating model and issue tracking',
     blurb: 'Eight questions: are your controls operated, or just certified?',
     href: '/tools/repeat-findings-test',
+    refKey: 'findings',
   },
   {
     slug: 'silent-automation-check',
@@ -336,6 +337,7 @@ export const tools = [
     line: 'Control exception triage',
     blurb: 'Find the automated controls nobody is watching.',
     href: '/tools/silent-automation-check',
+    refKey: 'monitoring',
   },
   {
     slug: 'evidence-check',
@@ -343,6 +345,7 @@ export const tools = [
     line: 'Period evidence pack',
     blurb: 'Spot the evidence gaps a certification auditor will challenge.',
     href: '/tools/evidence-check',
+    refKey: 'ipe',
   },
   {
     slug: 'pbc-template',
@@ -350,6 +353,7 @@ export const tools = [
     line: 'Audit readiness',
     blurb: 'A ready-made list of 20 common audit requests, with owners and due dates to fill in.',
     download: 'pbc',
+    refKey: 'ipe',
   },
   {
     slug: 'ai-register',
@@ -357,6 +361,7 @@ export const tools = [
     line: 'AI governance',
     blurb: 'The register your audit committee will ask for, ready to fill in.',
     download: 'ai',
+    refKey: 'aiRegister',
   },
   {
     slug: 'self-assessment',

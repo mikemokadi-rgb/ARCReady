@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PageHero, CTABand, CheckIcon, BookCallButton } from '../components/ui';
 import { usePageMeta } from '../lib/helpers';
-import { packages, comparisonRows, pricingFaq } from '../content/site';
+import { packages, comparisonRows, pricingFaq, serviceGroups } from '../content/site';
 
 function Cell({ v }) {
   if (v === true) return <span aria-label="Included"><CheckIcon /></span>;
@@ -11,26 +11,30 @@ function Cell({ v }) {
 
 export function PricingPage() {
   usePageMeta(
-    'Pricing | ARCReady',
-    'Fixed prices for ITGC audit readiness: Diagnose R42,000, Operate Access R120,000 + R9,500 a month, Operate All R220,000 + R18,500 a month. Excl. VAT.'
+    'Services and pricing | ARCReady',
+    'Every ARCReady service and package with fixed prices: Diagnose R42,000, Operate Access R120,000 + R9,500 a month, Operate All R220,000 + R18,500 a month. Excl. VAT.'
   );
 
   return (
     <div className="pg">
       <PageHero
-        kicker="Pricing"
+        kicker="Services and pricing"
         title="Quoted 8 to 12 months for a GRC platform? We start operating the review in weeks."
-        lead="Three packages with fixed prices. Small finds the root cause. Medium runs your access review. Large runs all three agents and the annual evidence cycle. All prices exclude VAT."
-      />
+        lead="Three packages with fixed prices, then every service on its own with the problem it solves. Small finds the root cause. Medium runs your access review. Large runs all three agents and the annual evidence cycle. All prices exclude VAT."
+      >
+        <a href="#packages" className="pg-btn pg-btn--gold">Packages</a>
+        <a href="#services" className="pg-btn pg-btn--ghost">Every service</a>
+      </PageHero>
 
-      <section className="pg-section pg-section--tint">
+      <section className="pg-section pg-section--tint" id="packages">
         <div className="container">
-          <div className="pg-grid pg-grid-3" style={{ alignItems: 'stretch', marginTop: 12 }}>
+          <h2 className="pg-h2">Packages</h2>
+          <div className="pg-grid pg-grid-3" style={{ alignItems: 'stretch', marginTop: 24 }}>
             {packages.map((p) => (
               <article key={p.id} className={`pg-price-card${p.featured ? ' pg-price-card--featured' : ''}`}>
                 {p.featured && <span className="pg-badge">Most common starting point after diagnosis</span>}
                 <div className="pg-price-tier">{p.tier}</div>
-                <h2 className="pg-price-name">{p.name}</h2>
+                <h3 className="pg-price-name">{p.name}</h3>
                 <div className="pg-price-amount">{p.setupFee}</div>
                 <div className="pg-price-sub">{p.monthly ? `setup, then ${p.monthly}` : 'fixed fee, once-off'}</div>
                 <div className="pg-note">{p.duration}</div>
@@ -48,7 +52,7 @@ export function PricingPage() {
             ))}
           </div>
           <p className="pg-note" style={{ marginTop: 20 }}>
-            Not sure where you stand? Start with the free <a href="https://arcready-itgc.vercel.app" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--royal)', textDecoration: 'underline' }}>ITGC Health Check</a>.
+            Not sure where you stand? Start with the free <Link to="/health-check" style={{ color: 'var(--royal)', textDecoration: 'underline' }}>ITGC Health Check</Link>.
             Outside South Africa? We quote in USD, GBP or AUD.
           </p>
         </div>
@@ -56,7 +60,7 @@ export function PricingPage() {
 
       <section className="pg-section pg-section--white">
         <div className="container">
-          <h2 className="pg-h2">Side by side</h2>
+          <h2 className="pg-h2">Packages side by side</h2>
           <div className="pg-table-wrap">
             <table className="pg-table">
               <thead>
@@ -75,7 +79,44 @@ export function PricingPage() {
         </div>
       </section>
 
-      <section className="pg-section pg-section--tint">
+      <section className="pg-section pg-section--tint" id="services">
+        <div className="container">
+          <h2 className="pg-h2">Every service, the problem it solves, and the price</h2>
+          <p className="pg-lead">The packages bundle these. You can also buy most of them on their own.</p>
+          {serviceGroups.map((g) => (
+            <div key={g.group} style={{ marginTop: 36 }}>
+              <h3 className="pg-h3" style={{ fontSize: 24 }}>{g.group}</h3>
+              <p style={{ color: 'var(--ink-mid)', marginBottom: 16 }}>{g.intro}</p>
+              <div className="pg-grid">
+                {g.items.map((s) => (
+                  <article className="pg-svc" key={s.code}>
+                    <div className="pg-svc-code" aria-label={`Code ${s.code}`}>{s.code}</div>
+                    <div>
+                      <h4 className="pg-h3">{s.name}</h4>
+                      <p className="pg-svc-problem">{s.problem}</p>
+                      <dl>
+                        <dt>You receive</dt><dd>{s.receives}</dd>
+                        <dt>Outcome</dt><dd>{s.outcome}</dd>
+                        <dt>Price</dt><dd className="pg-svc-price">{s.price}</dd>
+                      </dl>
+                      {s.href && (
+                        <div style={{ marginTop: 14 }}>
+                          <Link to={s.href} className="pg-btn pg-btn--navy">Start the free Health Check</Link>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p style={{ marginTop: 28 }}>
+            <Link to="/agents" className="pg-btn pg-btn--outline">How the agents work and how we secure your data</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="pg-section pg-section--white">
         <div className="container pg-grid pg-grid-2" style={{ gap: 48 }}>
           <div>
             <h2 className="pg-h2">How the variable fee works</h2>

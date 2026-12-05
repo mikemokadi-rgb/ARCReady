@@ -121,3 +121,10 @@ Routes: `/tools`, `/tools/access-review-calculator`, `/tools/repeat-findings-tes
 - Calculator and tests produce correct results for sample inputs.
 - No em-dash characters in `src/`.
 - Work on a branch `website-redesign`, commit, push, and deploy a Vercel preview. Do not deploy to production.
+
+## Revision 2 (applied)
+
+- Services and pricing merged into one `/pricing` page with anchors `#packages` and `#services`; `/services` redirects there.
+- New `/agents` page: the three-layer agent architecture, what each agent reads, does, produces and never does, and nine data security commitments mapped to framework controls.
+- Every free-tool question, checklist item and template row carries framework references (ISO/IEC 27001:2022, ISO/IEC 42001:2023, NIST CSF 2.0, NIST AI RMF, SOC 2 TSC, COBIT 2019, COSO 2013) from `src/content/frameworks.js`. Clause and control numbers only, no page numbers.
+- The ITGC Health Check now lives on-site at `/health-check`: 12 questions across 4 domains, no sign-in, results on screen, and the PDF report downloads only after a business email (personal domains rejected) and contact consent. Leads post to `/api/lead`.

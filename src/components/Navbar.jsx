@@ -5,8 +5,8 @@ import { CALENDLY_URL } from '../content/site';
 
 const LINKS = [
   { to: '/', label: 'The problem', end: true },
-  { to: '/services', label: 'Services' },
-  { to: '/pricing', label: 'Pricing' },
+  { to: '/pricing', label: 'Services & pricing' },
+  { to: '/agents', label: 'Agents & security' },
   { to: '/what-you-need', label: 'What you need' },
   { to: '/how-we-work', label: 'How we work' },
   { to: '/tools', label: 'Free tools' },

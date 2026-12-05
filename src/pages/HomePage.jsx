@@ -36,10 +36,10 @@ export function HomePage() {
             ARCReady operates the review layer now, without a GRC platform.
           </p>
           <div className="pg-hero-actions">
-            <a href={HEALTH_CHECK_URL} target="_blank" rel="noopener noreferrer" className="pg-btn pg-btn--gold">
+            <Link to={HEALTH_CHECK_URL} className="pg-btn pg-btn--gold">
               Take the free ITGC Health Check
-            </a>
-            <Link to="/pricing" className="pg-btn pg-btn--ghost">See pricing</Link>
+            </Link>
+            <Link to="/pricing" className="pg-btn pg-btn--ghost">See services and pricing</Link>
           </div>
         </div>
       </section>

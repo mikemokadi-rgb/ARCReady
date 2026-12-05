@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { PageHero, CTABand } from '../components/ui';
 import { usePageMeta, downloadCsv, PBC_TEMPLATE, AI_REGISTER_TEMPLATE } from '../lib/helpers';
 import { tools } from '../content/site';
+import { REFS } from '../content/frameworks';
+import { FrameworkRefs } from '../components/FrameworkRefs';
 
 function ToolCard({ t }) {
   const body = (
@@ -9,6 +11,7 @@ function ToolCard({ t }) {
       <span className="pg-tool-line">For: {t.line}</span>
       <span className="pg-h3">{t.name}</span>
       <span style={{ fontSize: 16, color: 'var(--ink-mid)' }}>{t.blurb}</span>
+      {t.refKey && <FrameworkRefs refs={REFS[t.refKey]} compact />}
       <span className="pg-tool-go">{t.download ? 'Download CSV' : 'Open the tool'}</span>
     </>
   );
@@ -33,7 +36,7 @@ export function ToolsPage() {
       <PageHero
         kicker="Free tools"
         title="Find out where you stand, for free."
-        lead="One tool for each of our service lines. No sign-up, and nothing you type leaves your browser."
+        lead="One tool for each of our service lines, each question cross-referenced to ISO 27001, ISO 42001, NIST CSF, SOC 2, COBIT and COSO. No sign-up."
       />
       <section className="pg-section pg-section--tint">
         <div className="container pg-grid pg-grid-3" style={{ alignItems: 'stretch' }}>

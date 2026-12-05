@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { PageHero, BookCallButton } from '../../components/ui';
 import { usePageMeta } from '../../lib/helpers';
 import { calcAccessReview } from '../../lib/scoring';
+import { REFS } from '../../content/frameworks';
+import { FrameworkRefs, FrameworkRefTable } from '../../components/FrameworkRefs';
 
 const MEDIUM_YEAR_ONE = 120000 + 12 * 9500;
 
@@ -71,6 +73,16 @@ export function AccessReviewCalculator() {
               <BookCallButton label="Discuss your result" />
               <Link to="/pricing" className="pg-btn pg-btn--ghost">See pricing</Link>
             </div>
+          </div>
+        </div>
+      </section>
+      <section className="pg-section pg-section--white">
+        <div className="container">
+          <h2 className="pg-h2">Which controls a periodic access review satisfies</h2>
+          <p className="pg-lead">A signed, evidenced access review is the control behind these requirements. Missing it usually produces findings against all of them at once.</p>
+          <FrameworkRefs refs={REFS.accessReview} />
+          <div style={{ marginTop: 20 }}>
+            <FrameworkRefTable refsList={[REFS.accessReview, REFS.leavers, REFS.privileged]} />
           </div>
         </div>
       </section>

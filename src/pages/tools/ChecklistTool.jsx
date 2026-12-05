@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHero, BookCallButton } from '../../components/ui';
 import { usePageMeta } from '../../lib/helpers';
+import { REFS } from '../../content/frameworks';
+import { FrameworkRefs, FrameworkRefTable } from '../../components/FrameworkRefs';
 
 function Checklist({ meta, kicker, title, lead, items, checkedLabel, gapTitle, allClearText, service }) {
   usePageMeta(meta.title, meta.description);
@@ -17,9 +19,12 @@ function Checklist({ meta, kicker, title, lead, items, checkedLabel, gapTitle, a
           <div className="pg-form">
             <p style={{ fontWeight: 600 }}>{checkedLabel}</p>
             {items.map((item, i) => (
-              <label className="pg-check" key={item}>
+              <label className="pg-check" key={item.text}>
                 <input type="checkbox" checked={checked[i]} onChange={() => toggle(i)} />
-                <span>{item}</span>
+                <span className="pg-check-body">
+                  <span>{item.text}</span>
+                  <FrameworkRefs refs={item.refs} />
+                </span>
               </label>
             ))}
           </div>
@@ -28,8 +33,10 @@ function Checklist({ meta, kicker, title, lead, items, checkedLabel, gapTitle, a
             {gaps.length === 0 ? (
               <p>{allClearText}</p>
             ) : (
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, margin: '12px 0', paddingLeft: 18, listStyle: 'disc' }}>
-                {gaps.map((g) => <li key={g}>{g}</li>)}
+              <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, margin: '12px 0' }}>
+                {gaps.map((g) => (
+                  <li key={g.text}>{g.text}<FrameworkRefs refs={g.refs} compact /></li>
+                ))}
               </ul>
             )}
             <p style={{ marginTop: 12 }}>{service.text}</p>
@@ -40,6 +47,12 @@ function Checklist({ meta, kicker, title, lead, items, checkedLabel, gapTitle, a
           </div>
         </div>
       </section>
+      <section className="pg-section pg-section--white">
+        <div className="container">
+          <h2 className="pg-h2">Framework references used in this check</h2>
+          <FrameworkRefTable refsList={items.map((x) => x.refs)} />
+        </div>
+      </section>
     </div>
   );
 }
@@ -47,7 +60,7 @@ function Checklist({ meta, kicker, title, lead, items, checkedLabel, gapTitle, a
 export function SilentAutomationCheck() {
   return (
     <Checklist
-      meta={{ title: 'Silent Automation Check | ARCReady', description: 'Find the automated access and IT controls nobody is watching, before your auditor does.' }}
+      meta={{ title: 'Silent Automation Check | ARCReady', description: 'Find the automated access and IT controls nobody is watching, mapped to ISO 27001, NIST CSF, SOC 2, COBIT and COSO.' }}
       kicker="Free tool: control exception triage"
       title="Which of your automated controls is nobody watching?"
       lead="Automated controls fail silently. A script that stops running looks exactly like a script that found nothing. Tick each one where a named person reads the output and acts on failures."
@@ -55,16 +68,16 @@ export function SilentAutomationCheck() {
       gapTitle="unwatched automated controls"
       allClearText="Every listed automation has someone reading its output. Make sure that review leaves evidence your auditor can test."
       items={[
-        'Dormant account disable script',
-        'Leaver deprovisioning from HR termination',
-        'Joiner provisioning from HR start date',
-        'Mover access change when someone changes role',
-        'Password and lockout policy enforcement',
-        'Scheduled backup jobs',
-        'Batch and interface job monitoring',
-        'Privileged account password rotation',
+        { text: 'Dormant account disable script', refs: REFS.accessReview },
+        { text: 'Leaver deprovisioning from HR termination', refs: REFS.leavers },
+        { text: 'Joiner provisioning from HR start date', refs: REFS.joiner },
+        { text: 'Mover access change when someone changes role', refs: REFS.mover },
+        { text: 'Password and lockout policy enforcement', refs: REFS.auth },
+        { text: 'Scheduled backup jobs', refs: REFS.backup },
+        { text: 'Batch and interface job monitoring', refs: REFS.jobs },
+        { text: 'Privileged account password rotation', refs: REFS.privPassword },
       ]}
-      service={{ text: 'Our Control Exception Triage agent reconciles these outputs every cycle and raises only the exceptions.', label: 'See the service', to: '/services' }}
+      service={{ text: 'Our Control Exception Triage agent reconciles these outputs every cycle and raises only the exceptions.', label: 'See services and pricing', to: '/pricing#services' }}
     />
   );
 }
@@ -72,7 +85,7 @@ export function SilentAutomationCheck() {
 export function EvidenceCheck() {
   return (
     <Checklist
-      meta={{ title: 'Did It Run? Evidence Check | ARCReady', description: 'Check whether you can prove your controls ran throughout the period, the challenge certification auditors make most.' }}
+      meta={{ title: 'Did It Run? Evidence Check | ARCReady', description: 'Check whether you can prove your controls ran throughout the period, mapped to ISO 27001, NIST CSF, SOC 2, COBIT and COSO.' }}
       kicker="Free tool: period evidence"
       title="Can you prove your controls ran all year?"
       lead="A certificate shows a control was designed. Auditors increasingly ask for evidence it operated throughout the period. Tick each one where you hold dated, system-generated evidence for the whole period."
@@ -80,18 +93,18 @@ export function EvidenceCheck() {
       gapTitle="evidence gaps an auditor will challenge"
       allClearText="You hold period evidence for every listed control. Check that each extract carries a timestamp and proof it is complete."
       items={[
-        'User access reviews: a dated sign-off for every cycle',
-        'Leavers: the removal date for every leaver, against their termination date',
-        'Changes: approval before deployment for every production change',
-        'Backups: job logs for the whole period, plus a restore test',
-        'Privileged activity: a review record for every period',
-        'Security awareness training: completion records',
-        'Vulnerability scans: results and remediation records',
-        'Incidents: a log reviewed at a set interval',
-        'Third-party and consultant access: periodic reviews',
-        'System extracts: timestamps and completeness evidence on each one',
+        { text: 'User access reviews: a dated sign-off for every cycle', refs: REFS.accessReview },
+        { text: 'Leavers: the removal date for every leaver, against their termination date', refs: REFS.leavers },
+        { text: 'Changes: approval before deployment for every production change', refs: REFS.change },
+        { text: 'Backups: job logs for the whole period, plus a restore test', refs: REFS.backup },
+        { text: 'Privileged activity: a review record for every period', refs: REFS.privileged },
+        { text: 'Security awareness training: completion records', refs: REFS.training },
+        { text: 'Vulnerability scans: results and remediation records', refs: REFS.vulns },
+        { text: 'Incidents: a log reviewed at a set interval', refs: REFS.incidents },
+        { text: 'Third-party and consultant access: periodic reviews', refs: REFS.suppliers },
+        { text: 'System extracts: timestamps and completeness evidence on each one', refs: REFS.ipe },
       ]}
-      service={{ text: 'Our period evidence pack indexes this evidence by control and period, in the form certification auditors accept.', label: 'See the service', to: '/services' }}
+      service={{ text: 'Our period evidence pack indexes this evidence by control and period, in the form certification auditors accept.', label: 'See services and pricing', to: '/pricing#services' }}
     />
   );
 }
