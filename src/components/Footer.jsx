@@ -1,28 +1,29 @@
-import { ARCLogo } from './ARCLogo';
+const HEALTH_CHECK = 'https://arcready-itgc.vercel.app';
 
 export function Footer() {
   return (
-    <footer id="footer">
-      <div className="container">
-        <div className="footer-top">
-          <div className="footer-logo">
-            <ARCLogo width={28} height={25} />
-            <div>
-              <div className="footer-logo-name">ARCReady</div>
-              <div className="footer-logo-sub">Audit · Risk · Compliance</div>
-            </div>
-          </div>
-          <nav className="footer-nav">
-            <a href="/#home">Home</a>
-            <a href="/#services">Services</a>
-            <a href="/#about">About</a>
-            <a href="/#contact">Contact</a>
-          </nav>
-          <a href="mailto:hello@arcready.co.za" className="footer-email">hello@arcready.co.za</a>
+    <footer className="site-footer on-navy">
+      <div className="container footer-grid">
+        <div>
+          <p className="footer-name">ARCReady</p>
+          <p>Audit readiness before the auditors arrive.</p>
+          <p className="footer-meta">South Africa</p>
         </div>
-        <div className="footer-bottom">
-          <p className="footer-copy">© 2025 ARCReady. All rights reserved.</p>
-          <p className="footer-tagline">"Know where you stand before they arrive."</p>
+        <div>
+          <nav className="footer-nav" aria-label="Footer">
+            <a href="/#services">Services</a>
+            <a href="/#approach">How we work</a>
+            <a href="/#credentials">Credentials</a>
+            <a href={HEALTH_CHECK} target="_blank" rel="noopener noreferrer">
+              ITGC Health Check
+            </a>
+            <a href="/#contact">Contact</a>
+            <a href="/privacy">Privacy notice</a>
+          </nav>
+          <p className="footer-email">
+            <a href="mailto:hello@arcready.co.za">hello@arcready.co.za</a>
+          </p>
+          <p className="footer-meta">© {new Date().getFullYear()} ARCReady. All rights reserved.</p>
         </div>
       </div>
     </footer>
