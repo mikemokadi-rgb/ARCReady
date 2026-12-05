@@ -1,82 +1,92 @@
-import { PageHero, CTABand } from '../components/ui';
-import { usePageMeta } from '../lib/helpers';
-import { rules, deliveryModels } from '../content/site';
+import { PageHero, CTABand, BookCallButton } from '../components/ui';
+import { Picture } from '../components/media';
+import { Pipeline } from '../components/Pipeline';
+import { usePageMeta, breadcrumb } from '../lib/helpers';
+import { rules } from '../content/site';
 
-const FLOW = [
-  { t: 'Your systems', s: 'ERP, HR, directory' },
-  { t: 'Secure intake', s: 'Exports each cycle' },
-  { t: 'Fixed pipeline', s: 'Validate and map data' },
-  { t: 'Bounded agent', s: 'Compare, flag, draft' },
-  { t: 'Your owner signs off', s: 'Rejected items go back for rework', gate: true },
-  { t: 'Evidence pack', s: 'Owner View updated', out: true },
-  { t: 'Your auditor', s: 'Tests signed evidence' },
+const MODELS = [
+  { name: 'Advisory', usedFor: 'Diagnostic, operating model and add-ons', pipeline: 'No pipeline. We work in workshops and deliver documents into your SharePoint or Google Drive.', signs: 'Your named owner signs off every decision.', you: 'Attend sessions and supply documents.' },
+  { name: 'ARCReady-managed', tag: 'Default for agents', usedFor: 'The three agents and the Owner View dashboard', pipeline: 'We run the pipeline and hold the AI keys. You upload exports each cycle, or later give a read-only connection.', signs: 'Your named owner signs off every result before it becomes evidence.', you: 'Run a few exports per cycle and review the results.' },
+  { name: 'Client-hosted', usedFor: 'Regulated or large organisations', pipeline: 'The pipeline runs inside your own cloud, under your own keys. We deploy and support it.', signs: 'Your named owner signs off, as in every model.', you: 'Security review, cloud setup and access approvals.' },
 ];
+
+const JSONLD = breadcrumb('How we work', '/how-we-work');
 
 export function HowWeWorkPage() {
   usePageMeta(
-    'How we work | ARCReady',
-    'How ARCReady operates your controls: three rules, three delivery models, and a sign-off gate so a named person always makes the judgement.'
+    'How we work: one review cycle | ARCReady',
+    'Seven steps from your systems to your auditor. Agents do the mechanics, a named person makes the judgement. Three delivery models and three rules.',
+    { path: '/how-we-work', jsonLd: JSONLD, image: '/assets/img/how-review-cycle-1600x900.png', imageAlt: 'A ring of seven steps in one review cycle, with the owner sign-off step highlighted in gold and a gold seal at the centre.' }
   );
 
   return (
     <div className="pg">
       <PageHero
         kicker="How we work"
-        title="Agents do the mechanics. Your people make the call."
-        lead="We automate the pulling, reconciling, packaging and chasing that makes a manual review impossible. The judgement stays with a named owner at your organisation, because that is where accountability sits."
-      />
+        title="Agents do the mechanics. A named person makes the judgement."
+        lead="We take on the pulling, reconciling, packaging and chasing that make a manual review impossible. The decision stays with a named owner at your organisation, because that is where accountability sits."
+        image={{ src: 'how-hero-team-review-1920x1080.webp', mobile: 'how-hero-team-review-1080x1350.webp', alt: 'Two colleagues review printed schedules together at a long table with the Johannesburg skyline behind them.' }}
+      >
+        <BookCallButton />
+      </PageHero>
 
-      <section className="pg-section pg-section--tint">
+      <section className="pg-section pg-section--dark" aria-labelledby="cycle-h">
         <div className="container">
-          <h2 className="pg-h2">One review cycle, step by step</h2>
-          <p className="pg-lead">Nothing reaches your evidence pack or your auditor until your control owner has signed it off.</p>
-          <div className="pg-flow" role="list">
-            {FLOW.map((f, i) => (
-              <div key={f.t} style={{ display: 'contents' }}>
-                <div role="listitem" className={`pg-flow-step${f.gate ? ' pg-flow-step--gate' : ''}${f.out ? ' pg-flow-step--out' : ''}`}>
-                  <strong>{f.t}</strong>
-                  <span>{f.s}</span>
-                </div>
-                {i < FLOW.length - 1 && <span className="pg-flow-arrow" aria-hidden="true">→</span>}
-              </div>
-            ))}
-          </div>
+          <p className="pg-kicker">One review cycle</p>
+          <h2 className="pg-h2" id="cycle-h">Seven steps, one gold gate</h2>
+          <p className="pg-lead">Nothing reaches your evidence pack or your auditor until your owner has signed it off.</p>
+          <Pipeline />
         </div>
       </section>
 
-      <section className="pg-section pg-section--white">
+      <section className="pg-section pg-section--white" aria-labelledby="models-h">
         <div className="container">
-          <h2 className="pg-h2">Three ways to deliver</h2>
-          <p className="pg-lead">Most clients start with advisory and the ARCReady-managed model. Regulated organisations can keep everything in their own cloud.</p>
-          <div className="pg-grid pg-grid-3" style={{ alignItems: 'stretch' }}>
-            {deliveryModels.map((m) => (
+          <p className="pg-kicker">Delivery models</p>
+          <h2 className="pg-h2" id="models-h">Three ways to deliver. The owner is always yours.</h2>
+          <div className="pg-media" style={{ margin: 'var(--arc-s5) 0' }}>
+            <Picture src="how-delivery-models-1600x900.webp" alt="Three delivery models side by side. In each one the named owner stays inside the client boundary while the pipeline runs with ARCReady or with the client." />
+          </div>
+          <div className="pg-grid pg-grid-3">
+            {MODELS.map((m) => (
               <article className="pg-card pg-req" key={m.name}>
-                {m.tag && <span className="pg-tool-line">{m.tag}</span>}
-                <h3 className="pg-h3" style={{ fontSize: 22 }}>{m.name}</h3>
+                {m.tag && <p className="pg-tool-line">{m.tag}</p>}
+                <h3 className="pg-h3">{m.name}</h3>
                 <h4>Used for</h4><p>{m.usedFor}</p>
-                <h4>How it works</h4><p>{m.how}</p>
+                <h4>Who runs the pipeline</h4><p>{m.pipeline}</p>
+                <h4>Who signs off</h4><p>{m.signs}</p>
                 <h4>Your effort</h4><p>{m.you}</p>
-                <h4>Technology</h4><p>{m.tech}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="pg-section pg-section--dark">
+      <section className="pg-section pg-section--dark" aria-labelledby="rules-h">
         <div className="container">
-          <h2 className="pg-h2">Three rules we put in every proposal</h2>
-          <div className="pg-grid pg-grid-3" style={{ marginTop: 28 }}>
+          <p className="pg-kicker">In every proposal</p>
+          <h2 className="pg-h2" id="rules-h">Three rules</h2>
+          <ol className="rules-list" style={{ marginTop: 'var(--arc-s6)' }}>
             {rules.map((r) => (
-              <div className="pg-card pg-card--dark" key={r.title}>
-                <h3 className="pg-h3">{r.title}</h3>
-                <p>{r.body}</p>
-              </div>
+              <li key={r.title}><div><strong>{r.title}</strong><span>{r.body}</span></div></li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="pg-section pg-section--tint" aria-labelledby="auditor-h">
+        <div className="container pg-split">
+          <div className="pg-media">
+            <Picture src="how-evidence-pack-1600x900.webp" alt="A closed navy leather folder with a small gold check-mark seal on its flap, resting on a dark desk beside two blank cards." />
           </div>
-          <div className="pg-callout" style={{ marginTop: 32 }}>
-            Why this matters: where the same provider both runs a security function and tests it, the testing is worth nothing.
-            We choose one side per client, in writing.
+          <div>
+            <p className="pg-kicker">What the auditor receives</p>
+            <h2 className="pg-h2" id="auditor-h">Signed evidence, filed by control and period</h2>
+            <ul className="checklist">
+              <li>The review pack each owner signed, with their decisions and comments.</li>
+              <li>Extraction screenshots and timestamps that prove each listing was complete.</li>
+              <li>The exception log and how each exception was resolved.</li>
+              <li>A log of every agent step, so the trail itself can be audited.</li>
+            </ul>
           </div>
         </div>
       </section>

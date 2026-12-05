@@ -3,8 +3,8 @@
  * Vercel Serverless Function: /api/lead.js
  *
  * Required environment variables in Vercel dashboard:
- *   SUPABASE_URL               — e.g. https://<project-ref>.supabase.co
- *   SUPABASE_SERVICE_ROLE_KEY  — service role key for secure server-side inserts
+ *   SUPABASE_URL              : e.g. https://<project-ref>.supabase.co
+ *   SUPABASE_SERVICE_ROLE_KEY : service role key for secure server-side inserts
  */
 
 export default async function handler(req, res) {

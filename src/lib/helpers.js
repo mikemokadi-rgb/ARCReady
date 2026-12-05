@@ -1,16 +1,63 @@
 import { useEffect } from 'react';
 
-export function usePageMeta(title, description) {
+const SITE = 'https://arcready.co.za';
+const DEFAULT_OG = '/assets/img/shared-og-image-1200x630.png';
+const DEFAULT_OG_ALT = 'Seven connected review steps with a gold checkpoint, used as the social sharing image.';
+
+function setMeta(attr, key, value) {
+  let tag = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attr, key);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', value);
+}
+
+// Title, description, canonical, Open Graph, Twitter card and optional page JSON-LD.
+export function usePageMeta(title, description, { path, image = DEFAULT_OG, imageAlt = DEFAULT_OG_ALT, jsonLd } = {}) {
   useEffect(() => {
     document.title = title;
-    let tag = document.querySelector('meta[name="description"]');
-    if (!tag) {
-      tag = document.createElement('meta');
-      tag.setAttribute('name', 'description');
-      document.head.appendChild(tag);
+    const url = SITE + (path ?? window.location.pathname);
+    setMeta('name', 'description', description);
+    let canon = document.head.querySelector('link[rel="canonical"]');
+    if (!canon) {
+      canon = document.createElement('link');
+      canon.setAttribute('rel', 'canonical');
+      document.head.appendChild(canon);
     }
-    tag.setAttribute('content', description);
-  }, [title, description]);
+    canon.setAttribute('href', url);
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:url', url);
+    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:image', SITE + image);
+    setMeta('property', 'og:image:alt', imageAlt);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', SITE + image);
+    const old = document.getElementById('page-jsonld');
+    if (old) old.remove();
+    if (jsonLd) {
+      const s = document.createElement('script');
+      s.type = 'application/ld+json';
+      s.id = 'page-jsonld';
+      s.textContent = JSON.stringify(jsonLd);
+      document.head.appendChild(s);
+    }
+  }, [title, description, path, image, imageAlt, jsonLd]);
+}
+
+export function breadcrumb(name, path) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name, item: SITE + path },
+    ],
+  };
 }
 
 export function downloadCsv(filename, rows) {

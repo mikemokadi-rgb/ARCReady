@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PageHero, BookCallButton } from '../../components/ui';
+import { PageHero, BookCallButton, CTABand } from '../../components/ui';
 import { usePageMeta } from '../../lib/helpers';
 import { DOMAINS, HC_QUESTIONS, scoreHealthCheck, emailProblem, buildHealthCheckPdf } from '../../lib/healthCheck';
 import { FrameworkRefs } from '../../components/FrameworkRefs';
@@ -64,20 +64,20 @@ export function HealthCheck() {
       <PageHero
         kicker="Free ITGC Health Check"
         title="Where would your auditor find gaps?"
-        lead="Twelve questions across the four ITGC domains, about five minutes. No sign-up. Your score appears at the end, and you can download the full report with your business email."
+        lead="Twelve questions across the four IT general controls (ITGC) domains, about five minutes. No sign-up. Your score appears at the end, and you can download the full report with your business email."
       />
 
       <section className="pg-section pg-section--tint">
-        <div className="container" style={{ maxWidth: 860 }}>
+        <div className="container" style={{ maxWidth: '54rem' }}>
           <div className="hc-progress" role="status" aria-live="polite">
             <div className="hc-progress-bar"><span style={{ width: `${(count / HC_QUESTIONS.length) * 100}%` }} /></div>
             <span>{count} of {HC_QUESTIONS.length} answered</span>
           </div>
 
           {DOMAINS.map((d) => (
-            <div key={d.id} style={{ marginTop: 32 }}>
-              <h2 className="pg-h3" style={{ fontSize: 22 }}>{d.name}</h2>
-              <div className="pg-form" style={{ marginTop: 12 }}>
+            <div key={d.id} style={{ marginTop: 'var(--arc-s6)' }}>
+              <h2 className="pg-h3" style={{ }}>{d.name}</h2>
+              <div className="pg-form" style={{ marginTop: 'var(--arc-s3)' }}>
                 {HC_QUESTIONS.filter((q) => q.domain === d.id).map((q) => (
                   <fieldset className="pg-q" key={q.id}>
                     <legend>{q.id}. {q.text}</legend>
@@ -99,7 +99,7 @@ export function HealthCheck() {
       </section>
 
       <section className="pg-section pg-section--white" id="result">
-        <div className="container" style={{ maxWidth: 860 }}>
+        <div className="container" style={{ maxWidth: '54rem' }}>
           {!result ? (
             <div className="pg-card">
               <h2 className="pg-h3">Your result appears here</h2>
@@ -121,8 +121,8 @@ export function HealthCheck() {
                 <p><strong>Recommended next step: {result.next.pkg}.</strong> {result.next.why}</p>
                 {result.gaps.length > 0 && (
                   <>
-                    <p style={{ marginTop: 14, fontWeight: 600 }}>Your biggest gaps:</p>
-                    <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 8 }}>
+                    <p style={{ marginTop: 'var(--arc-s4)', fontWeight: 700 }}>Your biggest gaps:</p>
+                    <ul style={{ display: 'flex', flexDirection: 'column', gap: 'var(--arc-s3)', marginTop: 'var(--arc-s2)' }}>
                       {result.gaps.slice(0, 4).map((g) => (
                         <li key={g.q.id}>{g.q.text} <em>({g.opt.score === 0 ? 'absent' : 'partial'})</em><FrameworkRefs refs={g.q.refs} compact /></li>
                       ))}
@@ -131,13 +131,13 @@ export function HealthCheck() {
                 )}
               </div>
 
-              <div className="pg-card" style={{ marginTop: 24 }}>
+              <div className="pg-card" style={{ marginTop: 'var(--arc-s5)' }}>
                 <h2 className="pg-h3">Download your full report</h2>
                 <p>A PDF with your score, every answer, its rating, and the ISO 27001, NIST CSF, SOC 2, COBIT and COSO references for each question.</p>
                 {status === 'done' ? (
-                  <p style={{ marginTop: 12, fontWeight: 600, color: 'var(--royal)' }}>Your report has downloaded. Check your downloads folder.</p>
+                  <p style={{ marginTop: 'var(--arc-s3)', fontWeight: 700, color: 'var(--arc-navy)' }}>Your report has downloaded. Check your downloads folder.</p>
                 ) : (
-                  <form className="pg-form" style={{ marginTop: 16 }} onSubmit={download} noValidate>
+                  <form className="pg-form" style={{ marginTop: 'var(--arc-s4)' }} onSubmit={download} noValidate>
                     <div className="pg-field">
                       <label htmlFor="hc-email">Business email (required)</label>
                       <input id="hc-email" type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} aria-invalid={!!error} aria-describedby="hc-error" />
@@ -152,28 +152,29 @@ export function HealthCheck() {
                         <input id="hc-company" type="text" autoComplete="organization" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} />
                       </div>
                     </div>
-                    <label className="pg-check" style={{ fontSize: 16 }}>
+                    <label className="pg-check" style={{ }}>
                       <input type="checkbox" checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} />
                       <span>ARCReady may email me about this result. My details will not be shared with anyone else.</span>
                     </label>
-                    {error && <p id="hc-error" role="alert" style={{ color: '#9B1C1C', fontWeight: 600 }}>{error}</p>}
+                    {error && <p id="hc-error" role="alert" style={{ color: 'var(--arc-danger)', fontWeight: 700 }}>{error}</p>}
                     <button type="submit" className="pg-btn pg-btn--navy" disabled={status === 'working'}>
                       {status === 'working' ? 'Preparing your report...' : 'Download my report (PDF)'}
                     </button>
                   </form>
                 )}
-                <div className="pg-hero-actions" style={{ marginTop: 20 }}>
+                <div className="pg-hero-actions" style={{ marginTop: 'var(--arc-s5)' }}>
                   <BookCallButton variant="outline" label="Discuss your result" />
-                  <Link to="/pricing" className="pg-btn pg-btn--outline">See services and pricing</Link>
+                  <Link to="/services-and-pricing" className="pg-btn pg-btn--outline">See services and pricing</Link>
                 </div>
               </div>
             </>
           )}
-          <p className="pg-note" style={{ marginTop: 20 }}>
-            This self-assessment is based on your answers only and is not an audit opinion. Framework references are ARCReady's indicative mapping.
+          <p className="pg-note" style={{ marginTop: 'var(--arc-s5)' }}>
+            This self-assessment rests on your answers alone and is not an audit opinion. Framework references are ARCReady's indicative mapping.
           </p>
         </div>
       </section>
+      <CTABand />
     </div>
   );
 }

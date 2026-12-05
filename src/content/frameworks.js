@@ -1,6 +1,6 @@
 // Framework cross-reference library used by the free tools and the Health Check.
 // Codes are the standards' own clause, control or criterion identifiers. Titles are
-// short descriptions for orientation only; read the standard itself for the full text.
+// short descriptions for orientation; read the standard itself for the full text.
 // Mapping is ARCReady's indicative interpretation.
 
 export const FRAMEWORKS = {

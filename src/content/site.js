@@ -2,7 +2,11 @@
 // Prices in ZAR, excluding VAT. Keep copy free of em-dashes.
 
 export const CALENDLY_URL = 'https://calendly.com/michael-arcready/30min';
-export const HEALTH_CHECK_URL = '/health-check';
+export const HEALTH_CHECK_URL = '/free-tools/itgc-health-check';
+export const INFORMATION_OFFICER = 'Michael Mokadi';
+export const LEAD_RETENTION = '12 months';
+// TODO(owner): confirm the default retention period for client engagement data in the data processing addendum.
+export const CLIENT_DATA_RETENTION = '90 days';
 export const CONTACT_EMAIL = 'hello@arcready.co.za';
 
 export const symptoms = [
@@ -39,11 +43,11 @@ export const rules = [
   },
   {
     title: 'The agent does the mechanics. A named person makes the judgement.',
-    body: 'Our agents pull, reconcile, package and chase. Whether access is appropriate is decided by your named owner, because that is where accountability sits. We do not claim fully automated reviews.',
+    body: 'Our agents pull, reconcile, package and chase. Whether access is appropriate is decided by your named owner, because that is where accountability sits. We do not claim automated reviews that need no person.',
   },
   {
     title: 'We never implement controls for an organisation we have audited',
-    body: 'Designing controls you then audit is a self-review threat. We stay clear of it entirely.',
+    body: 'Designing controls you then audit is a self-review threat. We stay clear of it.',
   },
 ];
 
@@ -88,14 +92,14 @@ export const serviceGroups = [
         name: 'User Access Review agent',
         problem: '“The access review is too big to do by hand.”',
         receives: 'User listings pulled from application, database, OS and directory, reconciled to HR, packaged by business owner, with chasing and an evidence pack that includes extraction screenshots and timestamps.',
-        outcome: 'The review runs every cycle, and evidence (IPE) findings close as a side effect.',
+        outcome: 'The review runs every cycle, and findings on information produced by the entity (IPE) close as a side effect.',
         price: 'From R7,500 a month per system',
       },
       {
         code: 'P2',
         name: 'Control Exception Triage agent',
         problem: '“Our automated scripts fail and nobody notices.”',
-        receives: 'Reconciliation of dormant-account and joiner-mover-leaver outputs, raising only the exceptions.',
+        receives: 'Reconciliation of dormant-account and joiner-mover-leaver outputs, raising the exceptions and nothing else.',
         outcome: 'Automation failures are caught when they happen, not at year-end.',
         price: 'From R6,500 a month',
       },
@@ -110,7 +114,7 @@ export const serviceGroups = [
       {
         code: 'P4',
         name: 'Owner View dashboard',
-        problem: '“The audit committee only sees the certificate.”',
+        problem: '“The audit committee sees the certificate and nothing more.”',
         receives: 'One screen with review status, open findings and accepted risks.',
         outcome: 'The committee sees controls operating, month by month.',
         price: 'Included with P1 to P3',
@@ -126,7 +130,7 @@ export const serviceGroups = [
         name: 'Period evidence pack',
         problem: '“The auditor challenges whether our controls ran during the period.”',
         receives: 'Evidence indexed by control and by period, in the form certification auditors accept.',
-        outcome: 'Your recertification survives the “did it actually run” challenge.',
+        outcome: 'Your recertification survives the “did it run” challenge.',
         price: 'Scoped on request',
       },
       {
@@ -172,7 +176,7 @@ export const packages = [
       'Readiness score',
       'Remediation scope priced against your tooling estimate',
     ],
-    outcome: 'You know exactly what is broken, why, and what fixing it costs.',
+    outcome: 'You know what is broken, why, and what fixing it costs.',
     upgrade: '50% of the fee is credited if you move to Medium or Large within 60 days.',
   },
   {
@@ -227,17 +231,17 @@ export const comparisonRows = [
   ['Setup time', '3 weeks', '8 weeks', '12 weeks'],
   ['Setup fee (excl. VAT)', 'R42,000', 'R120,000', 'R220,000'],
   ['Monthly (12 months)', 'None', 'R9,500', 'R18,500'],
-  ['Variable fee', 'None', '15% of setup, only if targets met', '15% of setup, only if targets met'],
+  ['Variable fee', 'None', '15% of setup, if targets are met', '15% of setup, if targets are met'],
 ];
 
 export const pricingFaq = [
   {
     q: 'How does the variable fee work?',
-    a: 'We agree targets at signing, typically in-scope findings closed and not repeated, and your ITGC rating moving up. We measure them from your auditor’s next management letter. If the targets are not met, there is no variable fee. On Medium that is R18,000; on Large R33,000.',
+    a: 'We agree targets at signing, for example in-scope findings closed and not repeated, and your ITGC rating moving up. We measure them from your auditor’s next management letter. If the targets are not met, there is no variable fee. On Medium that is R18,000; on Large R33,000.',
   },
   {
-    q: 'Why not just buy a GRC platform?',
-    a: 'You may well want one eventually. But platforms are typically quoted at 8 to 12 months of licensing and configuration before the first review runs. We start operating the review within weeks, and the operating model we build moves straight into any platform you buy later.',
+    q: 'Why not buy a governance, risk and compliance (GRC) platform?',
+    a: 'You may want one in time. Platforms are often quoted at 8 to 12 months of licensing and configuration before the first review runs. We start operating the review within weeks, and the operating model we build moves straight into any platform you buy later.',
   },
   {
     q: 'Do we need to buy any software or AI licences?',
@@ -245,11 +249,11 @@ export const pricingFaq = [
   },
   {
     q: 'Can you work with our auditor?',
-    a: 'We work alongside your auditor, never for them. We never agree any fee arrangement with your audit firm, and we decline the variable fee entirely if there is any connection between us and your auditor.',
+    a: 'We work alongside your auditor, never for them. We never agree any fee arrangement with your audit firm, and we drop the variable fee if there is any connection between us and your auditor.',
   },
   {
     q: 'We are outside South Africa. Can you help?',
-    a: 'Yes. We work remotely across time zones and quote in USD, GBP or AUD.',
+    a: 'Yes. We work across time zones by video call and quote in USD, GBP or AUD.',
   },
   {
     q: 'What happens after the 12 months?',
@@ -319,16 +323,16 @@ export const tools = [
     slug: 'access-review-calculator',
     name: 'Access Review Effort Calculator',
     line: 'User Access Review agent',
-    blurb: 'See what a manual access review really costs you each year.',
-    href: '/tools/access-review-calculator',
+    blurb: 'See what a manual access review costs you each year.',
+    href: '/free-tools/access-review-calculator',
     refKey: 'accessReview',
   },
   {
     slug: 'repeat-findings-test',
     name: 'Repeat Findings Test',
     line: 'Operating model and issue tracking',
-    blurb: 'Eight questions: are your controls operated, or just certified?',
-    href: '/tools/repeat-findings-test',
+    blurb: 'Eight questions: are your controls operated, or certified and left alone?',
+    href: '/free-tools/repeat-findings-test',
     refKey: 'findings',
   },
   {
@@ -336,7 +340,7 @@ export const tools = [
     name: 'Silent Automation Check',
     line: 'Control exception triage',
     blurb: 'Find the automated controls nobody is watching.',
-    href: '/tools/silent-automation-check',
+    href: '/free-tools/silent-automation-check',
     refKey: 'monitoring',
   },
   {
@@ -344,7 +348,7 @@ export const tools = [
     name: 'Did It Run? Evidence Check',
     line: 'Period evidence pack',
     blurb: 'Spot the evidence gaps a certification auditor will challenge.',
-    href: '/tools/evidence-check',
+    href: '/free-tools/evidence-check',
     refKey: 'ipe',
   },
   {
@@ -371,3 +375,13 @@ export const tools = [
     href: '/assessment',
   },
 ];
+
+export const NAV = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/services-and-pricing', label: 'Services and pricing' },
+  { to: '/how-we-work', label: 'How we work' },
+  { to: '/agents-and-security', label: 'Agents and security' },
+  { to: '/free-tools', label: 'Free tools' },
+  { to: '/what-you-need-to-provide', label: 'What you need to provide' },
+];
+

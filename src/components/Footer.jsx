@@ -1,33 +1,38 @@
 import { Link } from 'react-router-dom';
 import { ARCLogo } from './ARCLogo';
-import { CONTACT_EMAIL } from '../content/site';
+import { CONTACT_EMAIL, INFORMATION_OFFICER, NAV } from '../content/site';
 
-export function Footer() {
+export function Footer({ onCookieSettings }) {
   return (
-    <footer id="footer">
+    <footer className="site-footer">
       <div className="container">
-        <div className="footer-top">
-          <div className="footer-logo">
-            <ARCLogo width={28} height={25} />
-            <div>
-              <div className="footer-logo-name">ARCReady</div>
-              <div className="footer-logo-sub">Audit · Risk · Compliance</div>
-            </div>
+        <div className="footer-grid">
+          <div>
+            <Link to="/" className="logo" aria-label="ARCReady home">
+              <ARCLogo width={26} height={23} />
+              <span className="logo-name">ARCReady</span>
+            </Link>
+            <p style={{ marginTop: 'var(--arc-s3)' }}>IT audit readiness and governance. Agents do the mechanics, a named person makes the judgement.</p>
           </div>
-          <nav className="footer-nav" aria-label="Footer">
-            <Link to="/pricing">Services and pricing</Link>
-            <Link to="/agents">Agents and security</Link>
-            <Link to="/health-check">Free Health Check</Link>
-            <Link to="/what-you-need">What you need</Link>
-            <Link to="/how-we-work">How we work</Link>
-            <Link to="/tools">Free tools</Link>
-            <Link to="/#contact">Contact</Link>
-          </nav>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="footer-email">{CONTACT_EMAIL}</a>
+          <div>
+            <h2>Pages</h2>
+            <ul>
+              {NAV.map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}
+              <li><Link to="/privacy">Privacy and POPIA</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Contact</h2>
+            <ul>
+              <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+              <li>POPIA Information Officer: {INFORMATION_OFFICER}</li>
+              <li><button type="button" onClick={onCookieSettings} className="pg-btn pg-btn--ghost" style={{ marginTop: 'var(--arc-s2)' }}>Cookie settings</button></li>
+            </ul>
+          </div>
         </div>
         <div className="footer-bottom">
-          <p className="footer-copy">© {new Date().getFullYear()} ARCReady. All rights reserved. Prices exclude VAT.</p>
-          <p className="footer-tagline">Audit readiness before the auditors arrive.</p>
+          <p>© {new Date().getFullYear()} ARCReady. Prices exclude VAT.</p>
+          <p className="ai-note">Parts of this material were drafted with AI assistance and reviewed by a named ARCReady professional.</p>
         </div>
       </div>
     </footer>

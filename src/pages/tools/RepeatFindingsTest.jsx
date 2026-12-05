@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PageHero, BookCallButton } from '../../components/ui';
+import { PageHero, BookCallButton, CTABand } from '../../components/ui';
 import { usePageMeta } from '../../lib/helpers';
 import { scoreRepeatFindings } from '../../lib/scoring';
 import { REFS } from '../../content/frameworks';
@@ -36,7 +36,7 @@ export function RepeatFindingsTest() {
         lead="Answer eight questions. 'Not sure' counts as no, because an auditor would treat it that way."
       />
       <section className="pg-section pg-section--tint">
-        <div className="container pg-grid pg-grid-2" style={{ gap: 40, alignItems: 'start' }}>
+        <div className="container pg-grid pg-grid-2" style={{ gap: 'var(--arc-s7)', alignItems: 'start' }}>
           <div className="pg-form">
             {QUESTIONS.map(({ q, refs }, i) => (
               <fieldset className="pg-q" key={q}>
@@ -53,23 +53,23 @@ export function RepeatFindingsTest() {
               </fieldset>
             ))}
           </div>
-          <div className="pg-result" aria-live="polite" style={{ position: 'sticky', top: 'calc(var(--nav-h) + 24px)' }}>
+          <div className="pg-result sticky-result" aria-live="polite">
             {result ? (
               <>
                 <h2 className="pg-h3">Your score: {result.score} out of 8</h2>
                 <div className="pg-result-big">{result.band}</div>
-                <p style={{ marginTop: 12 }}>{result.text}</p>
+                <p style={{ marginTop: 'var(--arc-s3)' }}>{result.text}</p>
                 {answers.some((a) => a !== 'yes') && (
                   <>
-                    <p style={{ marginTop: 12, fontWeight: 600 }}>Your gaps and where the frameworks expect them:</p>
-                    <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 8 }}>
+                    <p style={{ marginTop: 'var(--arc-s3)', fontWeight: 700 }}>Your gaps and where the frameworks expect them:</p>
+                    <ul style={{ display: 'flex', flexDirection: 'column', gap: 'var(--arc-s3)', marginTop: 'var(--arc-s2)' }}>
                       {QUESTIONS.map((x, i) => answers[i] !== 'yes' && (
                         <li key={x.q}>{x.q}<FrameworkRefs refs={x.refs} compact /></li>
                       ))}
                     </ul>
                   </>
                 )}
-                <div className="pg-hero-actions" style={{ marginTop: 20 }}>
+                <div className="pg-hero-actions" style={{ marginTop: 'var(--arc-s5)' }}>
                   <BookCallButton label="Discuss your result" />
                   <Link to={result.next.to} className="pg-btn pg-btn--ghost">{result.next.label}</Link>
                 </div>
@@ -89,6 +89,7 @@ export function RepeatFindingsTest() {
           <FrameworkRefTable refsList={QUESTIONS.map((x) => x.refs)} />
         </div>
       </section>
+      <CTABand />
     </div>
   );
 }

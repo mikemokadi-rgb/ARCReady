@@ -15,19 +15,19 @@ const opts = (strong, partial, absent) => [
 
 export const HC_QUESTIONS = [
   { id: 1, domain: 'access', text: 'How is access to key systems granted?', refs: REFS.provisioning,
-    options: opts('A formal request, approved by the business owner before the account is created, and the approval is kept', 'Approvals happen by email or verbally, and are not always kept', 'Accounts are created on request without a recorded approval') },
-  { id: 2, domain: 'access', text: 'When someone leaves, how quickly is their access removed?', refs: REFS.leavers,
-    options: opts('Within the time our policy sets, triggered by HR, and we can prove the date', 'Eventually, but with no set timeframe or evidence', 'Leavers’ accounts often stay active') },
+    options: opts('A formal request, approved by the business owner before the account is created, and the approval is kept', 'Approvals happen by email or in conversation, and are not always kept', 'Accounts are created on request without a recorded approval') },
+  { id: 2, domain: 'access', text: 'When someone leaves, how soon is their access removed?', refs: REFS.leavers,
+    options: opts('Within the time our policy sets, triggered by HR, and we can prove the date', 'In time, but with no set timeframe or evidence', 'Leavers’ accounts often stay active') },
   { id: 3, domain: 'access', text: 'How often are user access rights on key systems reviewed?', refs: REFS.accessReview,
-    options: opts('At least every six months, signed off by the system or business owner', 'Occasionally, or without documented sign-off', 'They are not reviewed') },
+    options: opts('At least every six months, signed off by the system or business owner', 'Now and then, or without documented sign-off', 'They are not reviewed') },
   { id: 4, domain: 'access', text: 'How is administrator (privileged) access controlled?', refs: REFS.privileged,
-    options: opts('Limited to named people, and their activity is reviewed by someone independent', 'Limited to named people, but nobody reviews their activity', 'Widely held, or shared administrator accounts are used') },
+    options: opts('Limited to named people, and their activity is reviewed by someone independent', 'Limited to named people, but nobody reviews their activity', 'Held by many people, or shared administrator accounts are used') },
   { id: 5, domain: 'change', text: 'How are changes to production systems approved?', refs: REFS.change,
     options: opts('Every change is tested and approved before it goes live, with a record kept', 'Most changes are approved, but testing and records are inconsistent', 'Changes go live without formal approval') },
   { id: 6, domain: 'change', text: 'Can developers move their own changes into production?', refs: REFS.changeSod,
-    options: opts('No. Someone else deploys, or it is technically blocked', 'Yes, but deployments are logged and reviewed afterwards', 'Yes, with no review') },
+    options: opts('No. Someone else deploys, or the system blocks it', 'Yes, but deployments are logged and reviewed afterwards', 'Yes, with no review') },
   { id: 7, domain: 'change', text: 'How are emergency changes handled?', refs: REFS.emergency,
-    options: opts('Documented and approved after the fact, within a set time', 'Sometimes documented, rarely approved afterwards', 'There is no process for emergency changes') },
+    options: opts('Documented and approved after the fact, within a set time', 'Sometimes documented, seldom approved afterwards', 'There is no process for emergency changes') },
   { id: 8, domain: 'ops', text: 'How are backups managed?', refs: REFS.backup,
     options: opts('Scheduled, monitored for failures, and test-restored at least once a year', 'Scheduled, but failures are not always followed up and restores are not tested', 'No regular backups, or nobody checks them') },
   { id: 9, domain: 'ops', text: 'Are scheduled jobs and interfaces monitored?', refs: REFS.jobs,
@@ -59,7 +59,7 @@ export function scoreHealthCheck(answers) {
   const accessRisk = domains.find((d) => d.id === 'access').risk;
   let next;
   if (gaps.length === 0) next = { pkg: 'Period evidence pack', why: 'Your design looks strong. The next challenge is proving controls operated throughout the period.' };
-  else if (highDomains >= 2) next = { pkg: 'Diagnose, then Operate All', why: 'Gaps across several domains usually share one root cause: controls that exist but are not operated between audits.' };
+  else if (highDomains >= 2) next = { pkg: 'Diagnose, then Operate All', why: 'Gaps across several domains tend to share one root cause: controls that exist but are not operated between audits.' };
   else if (accessRisk !== 'Low') next = { pkg: 'Diagnose, then Operate Access', why: 'Access gaps are the most common source of repeat ITGC findings, and the fastest to close once the review is operated.' };
   else next = { pkg: 'Diagnose', why: 'A short diagnostic will confirm the root cause of the remaining gaps before you spend on fixing them.' };
   return { pct, band, domains, gaps, next };

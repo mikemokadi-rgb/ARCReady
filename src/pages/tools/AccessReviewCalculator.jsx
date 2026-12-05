@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PageHero, BookCallButton } from '../../components/ui';
+import { PageHero, BookCallButton, CTABand } from '../../components/ui';
 import { usePageMeta } from '../../lib/helpers';
 import { calcAccessReview } from '../../lib/scoring';
 import { REFS } from '../../content/frameworks';
@@ -38,11 +38,11 @@ export function AccessReviewCalculator() {
     <div className="pg">
       <PageHero
         kicker="Free tool: User Access Review"
-        title="What does your manual access review really cost?"
+        title="What does your manual access review cost?"
         lead="Change the numbers to match your organisation. The defaults are an example, not a benchmark. Nothing you type leaves this page."
       />
       <section className="pg-section pg-section--tint">
-        <div className="container pg-grid pg-grid-2" style={{ gap: 40, alignItems: 'start' }}>
+        <div className="container pg-grid pg-grid-2" style={{ gap: 'var(--arc-s7)', alignItems: 'start' }}>
           <form className="pg-form" onSubmit={(e) => e.preventDefault()}>
             {FIELDS.map((f) => (
               <div className="pg-field" key={f.key}>
@@ -65,13 +65,13 @@ export function AccessReviewCalculator() {
               Medium is R120,000 to set up plus R9,500 a month, excl. VAT. Our agent removes the preparation and chasing.
               Your owners still make the access decisions, because that is where accountability sits.
             </p>
-            <p style={{ marginTop: 12 }}>
-              The other comparison: a GRC platform is typically quoted at 8 to 12 months of licensing and configuration before the first review runs.
+            <p style={{ marginTop: 'var(--arc-s3)' }}>
+              The other comparison: a governance, risk and compliance (GRC) platform is often quoted at 8 to 12 months of licensing and configuration before the first review runs.
               We start operating the review within weeks.
             </p>
-            <div className="pg-hero-actions" style={{ marginTop: 20 }}>
+            <div className="pg-hero-actions" style={{ marginTop: 'var(--arc-s5)' }}>
               <BookCallButton label="Discuss your result" />
-              <Link to="/pricing" className="pg-btn pg-btn--ghost">See pricing</Link>
+              <Link to="/services-and-pricing" className="pg-btn pg-btn--ghost">See pricing</Link>
             </div>
           </div>
         </div>
@@ -79,13 +79,14 @@ export function AccessReviewCalculator() {
       <section className="pg-section pg-section--white">
         <div className="container">
           <h2 className="pg-h2">Which controls a periodic access review satisfies</h2>
-          <p className="pg-lead">A signed, evidenced access review is the control behind these requirements. Missing it usually produces findings against all of them at once.</p>
+          <p className="pg-lead">A signed, evidenced access review is the control behind these requirements. Without it, expect findings against all of them at once.</p>
           <FrameworkRefs refs={REFS.accessReview} />
-          <div style={{ marginTop: 20 }}>
+          <div style={{ marginTop: 'var(--arc-s5)' }}>
             <FrameworkRefTable refsList={[REFS.accessReview, REFS.leavers, REFS.privileged]} />
           </div>
         </div>
       </section>
+      <CTABand />
     </div>
   );
 }

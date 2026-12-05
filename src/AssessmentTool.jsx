@@ -103,7 +103,7 @@ const FRAMEWORKS = [
       { id: "q9",  text: "Are third-party vendors subject to documented risk assessments, security questionnaires, and contractual security requirements? (CC9)" },
       { id: "q10", text: "If Availability is in scope, are uptime SLAs, capacity monitoring, and DR objectives formally documented and measured? (A1)" },
       { id: "q11", text: "If Confidentiality is in scope, is confidential data classified, encrypted, and subject to documented retention and disposal controls? (C1)" },
-      { id: "q12", text: "If Privacy is in scope, are data subject rights, consent management, retention schedules, and breach notification procedures documented? (P1–P8)" },
+      { id: "q12", text: "If Privacy is in scope, are data subject rights, consent management, retention schedules, and breach notification procedures documented? (P1 to P8)" },
     ],
   },
   {
@@ -114,9 +114,9 @@ const FRAMEWORKS = [
     description: "PCI DSS v4.0.1 readiness across all 12 requirements",
     questions: [
       { id: "q1",  text: "Is the Cardholder Data Environment (CDE) formally scoped with current network diagrams showing all cardholder data flows and system connections?" },
-      { id: "q2",  text: "Are network security controls (firewalls, ACLs) in place with documented rule reviews conducted at least every 6 months? (Req 1–2)" },
-      { id: "q3",  text: "Is cardholder data (PAN) encrypted at rest and in transit using strong cryptography, and is Sensitive Authentication Data (SAD) never stored post-authorisation? (Req 3–4)" },
-      { id: "q4",  text: "Are all CDE systems protected by up-to-date anti-malware software and is patch management applied within defined timeframes? (Req 5–6)" },
+      { id: "q2",  text: "Are network security controls (firewalls, ACLs) in place with documented rule reviews conducted at least every 6 months? (Req 1 to 2)" },
+      { id: "q3",  text: "Is cardholder data (PAN) encrypted at rest and in transit using strong cryptography, and is Sensitive Authentication Data (SAD) never stored post-authorisation? (Req 3 to 4)" },
+      { id: "q4",  text: "Are all CDE systems protected by up-to-date anti-malware software and is patch management applied within defined timeframes? (Req 5 to 6)" },
       { id: "q5",  text: "Is access to cardholder data restricted strictly on a need-to-know basis with documented access control policies enforced? (Req 7)" },
       { id: "q6",  text: "Are unique IDs assigned to every CDE user, are shared/generic accounts prohibited, and is MFA enforced for all CDE access? (Req 8)" },
       { id: "q7",  text: "Is physical access to CDE systems controlled, logged, and monitored with documented procedures for visitor access? (Req 9)" },
@@ -221,7 +221,7 @@ const ANSWER_OPTIONS = [
 ];
 
 const INDUSTRY_OPTIONS = ["Mining & Resources","Financial Services","Banking","Insurance","Retail","Manufacturing","Healthcare","Technology","Government / Public Sector","Professional Services","Energy & Utilities","Other"];
-const SIZE_OPTIONS = ["1–50 employees","51–200 employees","201–500 employees","501–1,000 employees","1,000+ employees"];
+const SIZE_OPTIONS = ["1 to 50 employees","51 to 200 employees","201 to 500 employees","501 to 1,000 employees","1,000+ employees"];
 
 // ─── PDF Generator ─────────────────────────────────────────────────────────────
 async function generatePDF(profile, reports, selectedFrameworks) {
@@ -575,24 +575,24 @@ function RecommendationsTracker({ findings }) {
                 <tr key={i} style={{ borderBottom: "1px solid #f3f4f6", background: i % 2 === 0 ? "#fff" : "#fafafa" }}>
                   <td style={{ padding: "7px 10px", fontWeight: 600, color: ROYAL_BLUE, whiteSpace: "nowrap", fontSize: 11 }}>{row.controlId}</td>
                   <td style={{ padding: "7px 10px" }}>
-                    <span style={{ background: p.bg, color: p.color, padding: "2px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600 }}>{row.priority}</span>
+                    <span style={{ background: p.bg, color: p.color, padding: "2px 7px", borderRadius: 0, fontSize: 10, fontWeight: 600 }}>{row.priority}</span>
                   </td>
                   <td style={{ padding: "7px 10px", color: "#374151", maxWidth: 200, fontSize: 11 }}>{row.recommendation}</td>
                   <td style={{ padding: "7px 4px" }}>
                     <input value={row.owner} onChange={e => update(i, "owner", e.target.value)} placeholder="Assign…"
-                      style={{ border: "1px solid #e5e7eb", borderRadius: 4, padding: "3px 7px", fontSize: 11, width: 90 }}/>
+                      style={{ border: "1px solid #e5e7eb", borderRadius: 0, padding: "3px 7px", fontSize: 11, width: 90 }}/>
                   </td>
                   <td style={{ padding: "7px 4px" }}>
                     <input type="date" value={row.dueDate} onChange={e => update(i, "dueDate", e.target.value)}
-                      style={{ border: "1px solid #e5e7eb", borderRadius: 4, padding: "3px 6px", fontSize: 11, width: 115 }}/>
+                      style={{ border: "1px solid #e5e7eb", borderRadius: 0, padding: "3px 6px", fontSize: 11, width: 115 }}/>
                   </td>
                   <td style={{ padding: "7px 4px" }}>
                     <input value={row.evidenceNote} onChange={e => update(i, "evidenceNote", e.target.value)} placeholder="Evidence…"
-                      style={{ border: "1px solid #e5e7eb", borderRadius: 4, padding: "3px 7px", fontSize: 11, width: 130 }}/>
+                      style={{ border: "1px solid #e5e7eb", borderRadius: 0, padding: "3px 7px", fontSize: 11, width: 130 }}/>
                   </td>
                   <td style={{ padding: "7px 4px" }}>
                     <select value={row.trackerStatus} onChange={e => update(i, "trackerStatus", e.target.value)}
-                      style={{ border: "1px solid #e5e7eb", borderRadius: 4, padding: "3px 6px", fontSize: 11,
+                      style={{ border: "1px solid #e5e7eb", borderRadius: 0, padding: "3px 6px", fontSize: 11,
                         color: row.trackerStatus === "Closed" ? "#166534" : row.trackerStatus === "In Progress" ? "#92400e" : "#374151" }}>
                       {["Open","In Progress","Evidence Collected","Closed"].map(s => <option key={s}>{s}</option>)}
                     </select>
@@ -618,7 +618,7 @@ function ReportCard({ report, framework }) {
   const rColor = { "High Risk":"#991b1b","Medium Risk":"#92400e","Low Risk":"#166534" }[report.overallRating] || "#374151";
 
   return (
-    <div style={{ background: "#fff", border: "1px solid #e8dfd0", borderRadius: 10, overflow: "hidden", marginBottom: 20 }}>
+    <div style={{ background: "#fff", border: "1px solid #e8dfd0", borderRadius: 0, overflow: "hidden", marginBottom: 20 }}>
       <div style={{ background: ROYAL_BLUE, padding: "18px 22px", display: "flex", alignItems: "center", gap: 14 }}>
         <ScoreRing score={report.overallScore}/>
         <div style={{ flex: 1 }}>
@@ -627,18 +627,18 @@ function ReportCard({ report, framework }) {
           </div>
           <div style={{ color: "#fff", fontSize: 18, fontWeight: 800, marginBottom: 5 }}>Gap Analysis Report</div>
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            <span style={{ background: rColor, color: "#fff", padding: "2px 10px", borderRadius: 20, fontSize: 10, fontWeight: 600 }}>{report.overallRating}</span>
-            {report.maturityLevel && <span style={{ background: "rgba(255,255,255,0.15)", color: "#fff", padding: "2px 10px", borderRadius: 20, fontSize: 10 }}>{report.maturityLevel}</span>}
-            {critical > 0 && <span style={{ background: "#fecdd3", color: "#9f1239", padding: "2px 10px", borderRadius: 20, fontSize: 10, fontWeight: 600 }}>{critical} Critical</span>}
-            {high > 0 && <span style={{ background: "#fee2e2", color: "#991b1b", padding: "2px 10px", borderRadius: 20, fontSize: 10, fontWeight: 600 }}>{high} High</span>}
-            <span style={{ background: "#dcfce7", color: "#166534", padding: "2px 10px", borderRadius: 20, fontSize: 10, fontWeight: 600 }}>{compliant} Compliant</span>
+            <span style={{ background: rColor, color: "#fff", padding: "2px 10px", borderRadius: 0, fontSize: 10, fontWeight: 600 }}>{report.overallRating}</span>
+            {report.maturityLevel && <span style={{ background: "rgba(255,255,255,0.15)", color: "#fff", padding: "2px 10px", borderRadius: 0, fontSize: 10 }}>{report.maturityLevel}</span>}
+            {critical > 0 && <span style={{ background: "#fecdd3", color: "#9f1239", padding: "2px 10px", borderRadius: 0, fontSize: 10, fontWeight: 600 }}>{critical} Critical</span>}
+            {high > 0 && <span style={{ background: "#fee2e2", color: "#991b1b", padding: "2px 10px", borderRadius: 0, fontSize: 10, fontWeight: 600 }}>{high} High</span>}
+            <span style={{ background: "#dcfce7", color: "#166534", padding: "2px 10px", borderRadius: 0, fontSize: 10, fontWeight: 600 }}>{compliant} Compliant</span>
           </div>
         </div>
       </div>
 
       <div style={{ padding: "18px 22px" }}>
         {/* Executive summary */}
-        <div style={{ background: OFF_WHITE, borderLeft: `4px solid ${MATTE_GOLD}`, padding: "12px 16px", borderRadius: "0 6px 6px 0", marginBottom: 18 }}>
+        <div style={{ background: OFF_WHITE, borderLeft: `4px solid ${MATTE_GOLD}`, padding: "12px 16px", borderRadius: 0, marginBottom: 18 }}>
           <div style={{ fontSize: 10, fontWeight: 700, color: MATTE_GOLD, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 5 }}>Executive Summary</div>
           <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.65, margin: 0 }}>{report.executiveSummary}</p>
         </div>
@@ -665,25 +665,25 @@ function ReportCard({ report, framework }) {
             const pb = priorityStyle(f.priority);
             const open = expanded === i;
             return (
-              <div key={i} style={{ border: "1px solid #e8dfd0", borderRadius: 6, marginBottom: 6, overflow: "hidden" }}>
+              <div key={i} style={{ border: "1px solid #e8dfd0", borderRadius: 0, marginBottom: 6, overflow: "hidden" }}>
                 <button onClick={() => setExpanded(open ? null : i)}
                   style={{ width: "100%", background: open ? OFF_WHITE : "#fff", border: "none", cursor: "pointer",
                     padding: "10px 14px", display: "flex", alignItems: "center", gap: 8, textAlign: "left" }}>
                   <span style={{ fontWeight: 700, color: ROYAL_BLUE, fontSize: 11, minWidth: 60 }}>{f.controlId}</span>
                   <span style={{ flex: 1, fontSize: 12, color: "#374151", fontWeight: 500 }}>{f.controlName}</span>
-                  <span style={{ background: pb.bg, color: pb.color, padding: "2px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600, whiteSpace: "nowrap" }}>{f.priority}</span>
-                  <span style={{ background: sb.bg, color: sb.color, padding: "2px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600, whiteSpace: "nowrap" }}>{f.status}</span>
+                  <span style={{ background: pb.bg, color: pb.color, padding: "2px 7px", borderRadius: 0, fontSize: 10, fontWeight: 600, whiteSpace: "nowrap" }}>{f.priority}</span>
+                  <span style={{ background: sb.bg, color: sb.color, padding: "2px 7px", borderRadius: 0, fontSize: 10, fontWeight: 600, whiteSpace: "nowrap" }}>{f.status}</span>
                   <span style={{ color: "#9ca3af", fontSize: 11 }}>{open ? "▲" : "▼"}</span>
                 </button>
                 {open && (
                   <div style={{ padding: "0 14px 12px", background: "#fafafa" }}>
                     {f.saPolicyPrinciple && (
-                      <div style={{ margin: "8px 0", padding: "5px 10px", background: "#eff6ff", borderRadius: 4, fontSize: 11, color: "#1e40af" }}>
+                      <div style={{ margin: "8px 0", padding: "5px 10px", background: "#eff6ff", borderRadius: 0, fontSize: 11, color: "#1e40af" }}>
                         <strong>SA AI Policy:</strong> {f.saPolicyPrinciple}
                       </div>
                     )}
                     {f.regulatoryRisk && (
-                      <div style={{ margin: "6px 0", padding: "5px 10px", background: "#fff7ed", borderRadius: 4, fontSize: 11, color: "#92400e" }}>
+                      <div style={{ margin: "6px 0", padding: "5px 10px", background: "#fff7ed", borderRadius: 0, fontSize: 11, color: "#92400e" }}>
                         <strong>Regulatory risk:</strong> {f.regulatoryRisk}
                       </div>
                     )}
@@ -708,14 +708,14 @@ function ReportCard({ report, framework }) {
         </div>
 
         {report.estimatedRemediationTimeline && (
-          <div style={{ background: "#eff6ff", border: "1px solid #bae6fd", borderRadius: 6, padding: "10px 14px", marginBottom: 18, fontSize: 13, color: "#0369a1" }}>
+          <div style={{ background: "#eff6ff", border: "1px solid #bae6fd", borderRadius: 0, padding: "10px 14px", marginBottom: 18, fontSize: 13, color: "#0369a1" }}>
             <strong>Estimated timeline to baseline compliance:</strong> {report.estimatedRemediationTimeline}
           </div>
         )}
 
         <button onClick={() => setShowTracker(s => !s)}
           style={{ background: showTracker ? "#f3f4f6" : ROYAL_BLUE, color: showTracker ? ROYAL_BLUE : "#fff",
-            border: `1px solid ${ROYAL_BLUE}`, borderRadius: 6, padding: "9px 18px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
+            border: `1px solid ${ROYAL_BLUE}`, borderRadius: 0, padding: "9px 18px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
           {showTracker ? "Hide Tracker" : "Open Recommendations Tracker →"}
         </button>
         {showTracker && findings.length > 0 && <RecommendationsTracker findings={findings}/>}
@@ -833,7 +833,7 @@ export default function AssessmentTool() {
   if (step === 0) return (
     <div ref={topRef} style={{ fontFamily:"'Inter',sans-serif", maxWidth: 900, margin: "0 auto", padding: "40px 20px" }}>
       <div style={{ textAlign: "center", marginBottom: 36 }}>
-        <div style={{ display:"inline-block", background: MATTE_GOLD, color:"#fff", fontSize:10, fontWeight:700, letterSpacing:"0.18em", textTransform:"uppercase", padding:"4px 16px", borderRadius:20, marginBottom:12 }}>
+        <div style={{ display:"inline-block", background: MATTE_GOLD, color:"#fff", fontSize:10, fontWeight:700, letterSpacing:"0.18em", textTransform:"uppercase", padding:"4px 16px", borderRadius: 0, marginBottom:12 }}>
           Free Assessment
         </div>
         <h1 style={{ fontFamily:"'Montserrat',sans-serif", fontSize: 28, fontWeight: 900, color: ROYAL_BLUE, margin:"0 0 10px", textTransform:"uppercase" }}>
@@ -850,9 +850,9 @@ export default function AssessmentTool() {
             <button key={fw.id} onClick={() => toggleFW(fw.id)}
               style={{ background: sel ? ROYAL_BLUE : "#fff", color: sel ? "#fff" : "#374151",
                 border: sel ? `2px solid ${ROYAL_BLUE}` : "2px solid #E8DFD0",
-                borderRadius: 8, padding:"16px 18px", cursor:"pointer", textAlign:"left",
+                borderRadius: 0, padding:"16px 18px", cursor:"pointer", textAlign:"left",
                 transition:"all 0.15s", boxShadow: sel ? "0 4px 12px rgba(27,52,97,0.2)" : "0 1px 3px rgba(0,0,0,0.06)" }}>
-              <img src={fw.icon} alt={fw.name} style={{ width:44, height:44, objectFit:"cover", borderRadius:6, marginBottom:8 }}/>
+              <img src={fw.icon} alt={fw.name} style={{ width:44, height:44, objectFit:"cover", borderRadius: 0, marginBottom:8 }}/>
               <div style={{ fontSize:15, fontWeight:700, marginBottom:2, fontFamily:"'Montserrat',sans-serif" }}>{fw.name}</div>
               <div style={{ fontSize:11, opacity: sel ? 0.8 : 0.55 }}>{fw.subtitle}</div>
               <div style={{ fontSize:10, opacity: sel ? 0.7 : 0.45, marginTop:4 }}>{fw.description}</div>
@@ -863,7 +863,7 @@ export default function AssessmentTool() {
       {selectedFWs.length > 0 && (
         <div style={{ textAlign:"center" }}>
           <button onClick={() => { setStep(1); scrollTop(); }}
-            style={{ background: ROYAL_BLUE, color:"#fff", border:"none", borderRadius:6, padding:"13px 36px", fontSize:14, fontWeight:700, cursor:"pointer", letterSpacing:"0.05em" }}>
+            style={{ background: ROYAL_BLUE, color:"#fff", border:"none", borderRadius: 0, padding:"13px 36px", fontSize:14, fontWeight:700, cursor:"pointer", letterSpacing:"0.05em" }}>
             Continue with {selectedFWs.length} framework{selectedFWs.length>1?"s":""} →
           </button>
         </div>
@@ -880,13 +880,13 @@ export default function AssessmentTool() {
         </label>
         {opts ? (
           <select value={profile[key]} onChange={e => setProfile(p => ({...p, [key]: e.target.value}))}
-            style={{ width:"100%", padding:"10px 12px", border:`1px solid ${profileErrors[key]?"#ef4444":"#E8DFD0"}`, borderRadius:4, fontSize:13, color: profile[key]?"#0E1A26":"#9ca3af", background:"#fff" }}>
+            style={{ width:"100%", padding:"10px 12px", border:`1px solid ${profileErrors[key]?"#ef4444":"#E8DFD0"}`, borderRadius: 0, fontSize:13, color: profile[key]?"#0E1A26":"#9ca3af", background:"#fff" }}>
             <option value="">Select…</option>
             {opts.map(o => <option key={o}>{o}</option>)}
           </select>
         ) : (
           <input type={type} value={profile[key]} onChange={e => setProfile(p => ({...p, [key]: e.target.value}))}
-            style={{ width:"100%", padding:"10px 12px", border:`1px solid ${profileErrors[key]?"#ef4444":"#E8DFD0"}`, borderRadius:4, fontSize:13, boxSizing:"border-box" }}/>
+            style={{ width:"100%", padding:"10px 12px", border:`1px solid ${profileErrors[key]?"#ef4444":"#E8DFD0"}`, borderRadius: 0, fontSize:13, boxSizing:"border-box" }}/>
         )}
         {profileErrors[key] && <div style={{ fontSize:11, color:"#ef4444", marginTop:3 }}>{profileErrors[key]}</div>}
       </div>
@@ -908,11 +908,11 @@ export default function AssessmentTool() {
           <div>{field("Industry", "industry", "text", INDUSTRY_OPTIONS)}</div>
           <div>{field("Company size", "size", "text", SIZE_OPTIONS)}</div>
         </div>
-        <div style={{ background:"#F0F9FF", border:"1px solid #BAE6FD", borderRadius:4, padding:"10px 14px", fontSize:11, color:"#0369A1", marginBottom:20 }}>
-          🔒 Your information is used solely to generate and deliver your assessment report. We do not sell or share your data.
+        <div style={{ background:"#F0F9FF", border:"1px solid #BAE6FD", borderRadius: 0, padding:"10px 14px", fontSize:11, color:"#0369A1", marginBottom:20 }}>
+          Your information is used solely to generate and deliver your assessment report. We do not sell or share your data.
         </div>
         <button onClick={() => { if (validateProfile()) { setStep(2); scrollTop(); } }}
-          style={{ width:"100%", background: ROYAL_BLUE, color:"#fff", border:"none", borderRadius:6, padding:"13px", fontSize:14, fontWeight:700, cursor:"pointer" }}>
+          style={{ width:"100%", background: ROYAL_BLUE, color:"#fff", border:"none", borderRadius: 0, padding:"13px", fontSize:14, fontWeight:700, cursor:"pointer" }}>
           Start Assessment →
         </button>
       </div>
@@ -932,26 +932,26 @@ export default function AssessmentTool() {
             const done = i < currentFW;
             const active = i === currentFW;
             return (
-              <span key={fwId} style={{ padding:"4px 12px", borderRadius:20, fontSize:11, fontWeight:600,
+              <span key={fwId} style={{ padding:"4px 12px", borderRadius: 0, fontSize:11, fontWeight:600,
                 background: done?"#dcfce7":active?ROYAL_BLUE:"#f3f4f6",
                 color: done?"#166534":active?"#fff":"#9ca3af" }}>
-                {done ? "✓ " : ""}{fw.name}
+                {done ? "Done: " : ""}{fw.name}
               </span>
             );
           })}
         </div>
         <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:8 }}>
-          <img src={activeFWData.icon} alt={activeFWData.name} style={{ width:36, height:36, objectFit:"cover", borderRadius:4 }}/>
+          <img src={activeFWData.icon} alt={activeFWData.name} style={{ width:36, height:36, objectFit:"cover", borderRadius: 0 }}/>
           <div>
             <h2 style={{ fontFamily:"'Montserrat',sans-serif", fontSize:18, fontWeight:900, color: ROYAL_BLUE, margin:0, textTransform:"uppercase" }}>{activeFWData.name}</h2>
             <div style={{ fontSize:12, color:"#5C6070" }}>{activeFWData.description}</div>
           </div>
         </div>
-        <div style={{ height:4, background:"#E8DFD0", borderRadius:2, marginBottom:24 }}>
-          <div style={{ height:"100%", background: MATTE_GOLD, borderRadius:2, width:`${progress}%`, transition:"width 0.3s" }}/>
+        <div style={{ height:4, background:"#E8DFD0", borderRadius: 0, marginBottom:24 }}>
+          <div style={{ height:"100%", background: MATTE_GOLD, borderRadius: 0, width:`${progress}%`, transition:"width 0.3s" }}/>
         </div>
         {activeFWData.questions.map((q, qi) => (
-          <div key={q.id} style={{ marginBottom:18, padding:"16px 18px", background:"#fff", border:"1px solid #E8DFD0", borderRadius:8 }}>
+          <div key={q.id} style={{ marginBottom:18, padding:"16px 18px", background:"#fff", border:"1px solid #E8DFD0", borderRadius: 0 }}>
             <div style={{ fontSize:13, color:"#2C3240", fontWeight:500, marginBottom:12, lineHeight:1.6 }}>
               <span style={{ color: MATTE_GOLD, fontWeight:700 }}>Q{qi+1}. </span>{q.text}
             </div>
@@ -962,7 +962,7 @@ export default function AssessmentTool() {
                   <button key={opt.value} onClick={() => setAnswer(selectedFWs[currentFW], q.id, opt.value)}
                     style={{ background: sel?opt.bg:"#F8F5F0", color: sel?opt.color:"#374151",
                       border: sel?`2px solid ${opt.color}`:"2px solid #E8DFD0",
-                      borderRadius:6, padding:"8px 12px", cursor:"pointer", fontSize:12,
+                      borderRadius: 0, padding:"8px 12px", cursor:"pointer", fontSize:12,
                       fontWeight: sel?700:400, textAlign:"left", transition:"all 0.1s" }}>
                     {opt.label}
                   </button>
@@ -978,7 +978,7 @@ export default function AssessmentTool() {
         }}
           disabled={!allAnswered}
           style={{ width:"100%", background: allAnswered?ROYAL_BLUE:"#E8DFD0", color: allAnswered?"#fff":"#9ca3af",
-            border:"none", borderRadius:6, padding:"13px", fontSize:14, fontWeight:700, cursor: allAnswered?"pointer":"not-allowed" }}>
+            border:"none", borderRadius: 0, padding:"13px", fontSize:14, fontWeight:700, cursor: allAnswered?"pointer":"not-allowed" }}>
           {isLastFW ? "Generate My Report →" : `Next: ${FRAMEWORKS.find(f=>f.id===selectedFWs[currentFW+1])?.name} →`}
         </button>
       </div>
@@ -994,30 +994,30 @@ export default function AssessmentTool() {
       <div ref={topRef} style={{ fontFamily:"'Inter',sans-serif", maxWidth:560, margin:"0 auto", padding:"80px 20px", textAlign:"center" }}>
         <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
         <div style={{ width:56, height:56, border:"4px solid #E8DFD0", borderTop:`4px solid ${ROYAL_BLUE}`,
-          borderRadius:"50%", animation:"spin 0.8s linear infinite", margin:"0 auto 24px" }}/>
+          borderRadius: 0, animation:"spin 0.8s linear infinite", margin:"0 auto 24px" }}/>
         <h2 style={{ fontFamily:"'Montserrat',sans-serif", fontSize:18, fontWeight:900, color: ROYAL_BLUE, textTransform:"uppercase", marginBottom:8 }}>
           Analysing Your Controls
         </h2>
         <p style={{ fontSize:13, color:"#5C6070", marginBottom:24 }}>{loadingMsg}</p>
-        <div style={{ background:"#E8DFD0", borderRadius:4, height:6, marginBottom:20, overflow:"hidden" }}>
-          <div style={{ height:"100%", background: ROYAL_BLUE, borderRadius:4, width:`${pct}%`, transition:"width 0.5s ease" }}/>
+        <div style={{ background:"#E8DFD0", borderRadius: 0, height:6, marginBottom:20, overflow:"hidden" }}>
+          <div style={{ height:"100%", background: ROYAL_BLUE, borderRadius: 0, width:`${pct}%`, transition:"width 0.5s ease" }}/>
         </div>
         <div style={{ display:"flex", flexWrap:"wrap", gap:8, justifyContent:"center", marginBottom:24 }}>
           {selectedFWs.map((fwId,i) => {
             const fw = FRAMEWORKS.find(f=>f.id===fwId);
             const done = i < doneCount;
             return (
-              <span key={fwId} style={{ padding:"4px 12px", borderRadius:20, fontSize:11, fontWeight:600,
+              <span key={fwId} style={{ padding:"4px 12px", borderRadius: 0, fontSize:11, fontWeight:600,
                 background: done?"#dcfce7":"#f3f4f6", color: done?"#166534":"#9ca3af",
                 border:`1px solid ${done?"#bbf7d0":"#e5e7eb"}` }}>
-                {done?"✓ ":""}{fw?.name}
+                {done?"Done: ":""}{fw?.name}
               </span>
             );
           })}
         </div>
         <p style={{ fontSize:11, color:"#9ca3af", fontStyle:"italic" }}>
           Your responses are being assessed against audit-grade framework controls by AI sub-agents.<br/>
-          {total > 2 ? `With ${total} frameworks this takes about 30–45 seconds.` : "This takes about 20–30 seconds."}
+          {total > 2 ? `With ${total} frameworks this takes about 30 to 45 seconds.` : "This takes about 20 to 30 seconds."}
         </p>
       </div>
     );
@@ -1029,7 +1029,7 @@ export default function AssessmentTool() {
     return (
       <div ref={topRef} style={{ fontFamily:"'Inter',sans-serif", maxWidth:880, margin:"0 auto", padding:"24px 20px" }}>
         {/* Header */}
-        <div style={{ background: ROYAL_BLUE, borderRadius:10, padding:"22px 26px", marginBottom:20,
+        <div style={{ background: ROYAL_BLUE, borderRadius: 0, padding:"22px 26px", marginBottom:20,
           display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:16, flexWrap:"wrap" }}>
           <div>
             <div style={{ color: GOLD_LIGHT, fontSize:10, fontWeight:700, letterSpacing:"0.14em", textTransform:"uppercase", marginBottom:5 }}>
@@ -1045,7 +1045,7 @@ export default function AssessmentTool() {
           <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
             <button onClick={() => window.print()}
               style={{ background:"rgba(255,255,255,0.1)", color:"#fff", border:"1px solid rgba(255,255,255,0.25)",
-                borderRadius:6, padding:"8px 16px", fontSize:12, fontWeight:600, cursor:"pointer" }}>
+                borderRadius: 0, padding:"8px 16px", fontSize:12, fontWeight:600, cursor:"pointer" }}>
               Print / Save PDF
             </button>
             <button
@@ -1057,7 +1057,7 @@ export default function AssessmentTool() {
               }}
               disabled={pdfGenerating}
               style={{ background: MATTE_GOLD, color:"#fff", border:"none",
-                borderRadius:6, padding:"8px 16px", fontSize:12, fontWeight:700, cursor: pdfGenerating?"not-allowed":"pointer", opacity: pdfGenerating?0.7:1 }}>
+                borderRadius: 0, padding:"8px 16px", fontSize:12, fontWeight:700, cursor: pdfGenerating?"not-allowed":"pointer", opacity: pdfGenerating?0.7:1 }}>
               {pdfGenerating ? "Generating…" : "⬇ Download PDF Report"}
             </button>
           </div>
@@ -1065,7 +1065,7 @@ export default function AssessmentTool() {
 
         {/* Error notice */}
         {loadingErrors.length > 0 && (
-          <div style={{ background:"#fef3c7", border:"1px solid #fcd34d", borderRadius:6, padding:"12px 16px", marginBottom:16, fontSize:12, color:"#92400e" }}>
+          <div style={{ background:"#fef3c7", border:"1px solid #fcd34d", borderRadius: 0, padding:"12px 16px", marginBottom:16, fontSize:12, color:"#92400e" }}>
             <strong>Note:</strong> Some frameworks could not be assessed:
             <ul style={{ margin:"6px 0 0 16px" }}>{loadingErrors.map((e,i) => <li key={i}>{e}</li>)}</ul>
             Please check that your Anthropic API key is correctly set in Vercel Environment Variables (Settings → Environment Variables → ANTHROPIC_API_KEY).
@@ -1073,7 +1073,7 @@ export default function AssessmentTool() {
         )}
 
         {/* Booking CTA */}
-        <div style={{ background:"#fff8ec", border:`2px solid ${MATTE_GOLD}`, borderRadius:8, padding:"18px 22px", marginBottom:20,
+        <div style={{ background:"#fff8ec", border:`2px solid ${MATTE_GOLD}`, borderRadius: 0, padding:"18px 22px", marginBottom:20,
           display:"flex", alignItems:"center", justifyContent:"space-between", gap:16, flexWrap:"wrap" }}>
           <div>
             <div style={{ fontSize:14, fontWeight:700, color: ROYAL_BLUE, marginBottom:4, fontFamily:"'Montserrat',sans-serif" }}>
@@ -1084,7 +1084,7 @@ export default function AssessmentTool() {
             </div>
           </div>
           <a href="https://www.arcready.co.za/#contact"
-            style={{ background: MATTE_GOLD, color:"#fff", textDecoration:"none", borderRadius:6, padding:"11px 22px",
+            style={{ background: MATTE_GOLD, color:"#fff", textDecoration:"none", borderRadius: 0, padding:"11px 22px",
               fontSize:12, fontWeight:700, whiteSpace:"nowrap", display:"inline-block", letterSpacing:"0.05em" }}>
             Book Free Consultation →
           </a>
@@ -1103,13 +1103,13 @@ export default function AssessmentTool() {
               return (
                 <button key={fwId} onClick={() => setAR(fwId)}
                   style={{ background: active?ROYAL_BLUE:"#fff", color: active?"#fff":"#374151",
-                    border:`2px solid ${active?ROYAL_BLUE:"#E8DFD0"}`, borderRadius:8,
+                    border:`2px solid ${active?ROYAL_BLUE:"#E8DFD0"}`, borderRadius: 0,
                     padding:"7px 14px", cursor:"pointer", fontSize:12, fontWeight:600,
                     display:"flex", alignItems:"center", gap:6, opacity: r?1:0.5 }}>
-                  <img src={fw?.icon} alt={fw?.name} style={{ width:20, height:20, objectFit:"cover", borderRadius:3 }}/> {fw?.name}
+                  <img src={fw?.icon} alt={fw?.name} style={{ width:20, height:20, objectFit:"cover", borderRadius: 0 }}/> {fw?.name}
                   {r && (
                     <span style={{ background: active?"rgba(255,255,255,0.2)":rColor+"22",
-                      color: active?"#fff":rColor, padding:"1px 6px", borderRadius:4, fontSize:10 }}>
+                      color: active?"#fff":rColor, padding:"1px 6px", borderRadius: 0, fontSize:10 }}>
                       {r.overallScore}
                     </span>
                   )}
@@ -1124,7 +1124,7 @@ export default function AssessmentTool() {
         {activeReportData ? (
           <ReportCard report={activeReportData} framework={FRAMEWORKS.find(f=>f.id===activeReport)}/>
         ) : (
-          <div style={{ background:"#fff", border:"1px solid #E8DFD0", borderRadius:8, padding:"32px", textAlign:"center" }}>
+          <div style={{ background:"#fff", border:"1px solid #E8DFD0", borderRadius: 0, padding:"32px", textAlign:"center" }}>
             <div style={{ fontSize:14, color:"#5C6070" }}>
               Assessment for this framework could not be completed.<br/>
               <span style={{ fontSize:12, color:"#9ca3af" }}>Please check your API key configuration and try again.</span>
@@ -1134,9 +1134,9 @@ export default function AssessmentTool() {
 
         {/* Next step */}
         {activeReportData?.nextStep && (
-          <div style={{ background: OFF_WHITE, border:`1px solid ${MATTE_GOLD}44`, borderRadius:8,
+          <div style={{ background: OFF_WHITE, border:`1px solid ${MATTE_GOLD}44`, borderRadius: 0,
             padding:"14px 18px", display:"flex", gap:10, alignItems:"flex-start", marginTop:8 }}>
-            <span style={{ fontSize:18 }}>💡</span>
+            
             <div>
               <div style={{ fontSize:12, fontWeight:700, color: ROYAL_BLUE, marginBottom:3 }}>ARCReady recommends</div>
               <div style={{ fontSize:13, color:"#374151" }}>{activeReportData.nextStep}</div>
