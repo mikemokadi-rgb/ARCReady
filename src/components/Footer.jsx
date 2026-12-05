@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import { ARCLogo } from './ARCLogo';
+import { CONTACT_EMAIL } from '../content/site';
 
 export function Footer() {
   return (
@@ -12,17 +14,19 @@ export function Footer() {
               <div className="footer-logo-sub">Audit · Risk · Compliance</div>
             </div>
           </div>
-          <nav className="footer-nav">
-            <a href="/#home">Home</a>
-            <a href="/#services">Services</a>
-            <a href="/#about">About</a>
-            <a href="/#contact">Contact</a>
+          <nav className="footer-nav" aria-label="Footer">
+            <Link to="/services">Services</Link>
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/what-you-need">What you need</Link>
+            <Link to="/how-we-work">How we work</Link>
+            <Link to="/tools">Free tools</Link>
+            <Link to="/#contact">Contact</Link>
           </nav>
-          <a href="mailto:hello@arcready.co.za" className="footer-email">hello@arcready.co.za</a>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="footer-email">{CONTACT_EMAIL}</a>
         </div>
         <div className="footer-bottom">
-          <p className="footer-copy">© 2025 ARCReady. All rights reserved.</p>
-          <p className="footer-tagline">"Know where you stand before they arrive."</p>
+          <p className="footer-copy">© {new Date().getFullYear()} ARCReady. All rights reserved. Prices exclude VAT.</p>
+          <p className="footer-tagline">Audit readiness before the auditors arrive.</p>
         </div>
       </div>
     </footer>

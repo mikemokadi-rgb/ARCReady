@@ -27,7 +27,7 @@ const FRAMEWORKS = [
     name: "ISO 27001",
     subtitle: "Information Security Management",
     icon: "/frameworks/iso27001.png",
-    description: "Gap analysis against ISO 27001:2022 — 93 Annex A controls across 4 themes",
+    description: "Gap analysis against ISO 27001:2022, 93 Annex A controls across 4 themes",
     questions: [
       { id: "q1",  text: "Do you have a formally documented Information Security Policy, approved by senior management and reviewed at least annually?" },
       { id: "q2",  text: "Is there a maintained asset inventory with designated owners for all information assets?" },
@@ -101,9 +101,9 @@ const FRAMEWORKS = [
       { id: "q7",  text: "Is there a documented incident response process with a tested disaster recovery capability and defined RTO/RPO? (CC7)" },
       { id: "q8",  text: "Is change management formally controlled with documented approval, testing, and rollback procedures for all production changes? (CC8)" },
       { id: "q9",  text: "Are third-party vendors subject to documented risk assessments, security questionnaires, and contractual security requirements? (CC9)" },
-      { id: "q10", text: "If Availability is in scope — are uptime SLAs, capacity monitoring, and DR objectives formally documented and measured? (A1)" },
-      { id: "q11", text: "If Confidentiality is in scope — is confidential data classified, encrypted, and subject to documented retention and disposal controls? (C1)" },
-      { id: "q12", text: "If Privacy is in scope — are data subject rights, consent management, retention schedules, and breach notification procedures documented? (P1–P8)" },
+      { id: "q10", text: "If Availability is in scope, are uptime SLAs, capacity monitoring, and DR objectives formally documented and measured? (A1)" },
+      { id: "q11", text: "If Confidentiality is in scope, is confidential data classified, encrypted, and subject to documented retention and disposal controls? (C1)" },
+      { id: "q12", text: "If Privacy is in scope, are data subject rights, consent management, retention schedules, and breach notification procedures documented? (P1–P8)" },
     ],
   },
   {
@@ -153,7 +153,7 @@ const FRAMEWORKS = [
     name: "COSO",
     subtitle: "Internal Control & ERM",
     icon: "/frameworks/coso.png",
-    description: "COSO 2013 Internal Control Framework — 5 components, 17 principles",
+    description: "COSO 2013 Internal Control Framework, 5 components, 17 principles",
     questions: [
       { id: "q1",  text: "Is there a formally documented Code of Conduct or Ethics Policy approved by the board and acknowledged by all staff?" },
       { id: "q2",  text: "Does the board or audit committee have independent oversight of internal controls and financial reporting?" },
@@ -174,7 +174,7 @@ const FRAMEWORKS = [
     name: "COBIT 2019",
     subtitle: "IT Governance & ITGC",
     icon: "/frameworks/cobit2019.png",
-    description: "COBIT 2019 IT governance — 40 objectives across 5 domains, focused on ITGC",
+    description: "COBIT 2019 IT governance, 40 objectives across 5 domains, focused on ITGC",
     questions: [
       { id: "q1",  text: "Is there a formal IT governance framework with defined IT roles, responsibilities, and board-level oversight of technology? (EDM01)" },
       { id: "q2",  text: "Is there a documented IT risk management process that identifies, assesses, and treats IT-related risks? (APO12)" },
@@ -205,7 +205,7 @@ const FRAMEWORKS = [
       { id: "q6",  text: "Is change management over financially significant IT systems formally controlled with documented authorisation, testing, and move-to-production approvals?" },
       { id: "q7",  text: "Are computer operations controls (batch processing, interfaces, job scheduling) documented and monitored with evidence of completeness and accuracy?" },
       { id: "q8",  text: "Are control deficiencies, significant deficiencies, and potential material weaknesses tracked through a formal remediation log reported to the audit committee?" },
-      { id: "q9",  text: "If using service organisations for financial processing — are current SOC 1 Type 2 reports obtained and complementary user entity controls documented?" },
+      { id: "q9",  text: "If using service organisations for financial processing, are current SOC 1 Type 2 reports obtained and complementary user entity controls documented?" },
       { id: "q10", text: "Are CEO/CFO sub-certifications and disclosure committee processes in place to support Section 302 certifications?" },
       { id: "q11", text: "Are IT systems that support financial close and reporting formally included in the ITGC scope with documented control matrices?" },
       { id: "q12", text: "Has an external auditor or independent party reviewed ITGC controls for the current reporting period, and were findings formally remediated?" },
@@ -214,9 +214,9 @@ const FRAMEWORKS = [
 ];
 
 const ANSWER_OPTIONS = [
-  { value: "yes",     label: "Yes — fully in place",      color: "#166534", bg: "#dcfce7" },
-  { value: "partial", label: "Partial — some gaps exist", color: "#92400e", bg: "#fef3c7" },
-  { value: "no",      label: "No — not implemented",      color: "#991b1b", bg: "#fee2e2" },
+  { value: "yes",     label: "Yes, fully in place",      color: "#166534", bg: "#dcfce7" },
+  { value: "partial", label: "Partial, some gaps exist", color: "#92400e", bg: "#fef3c7" },
+  { value: "no",      label: "No, not implemented",      color: "#991b1b", bg: "#fee2e2" },
   { value: "unsure",  label: "Unsure / not assessed",     color: "#374151", bg: "#f3f4f6" },
 ];
 
@@ -269,7 +269,7 @@ async function generatePDF(profile, reports, selectedFrameworks) {
   const summaryData = selectedFrameworks.map(fwId => {
     const fw = FRAMEWORKS.find(f => f.id === fwId);
     const r = reports[fwId];
-    return [fw?.name || fwId, r?.overallScore?.toString() || "—", r?.overallRating || "—", (r?.findings?.filter(f => f.priority === "Critical")?.length || 0).toString()];
+    return [fw?.name || fwId, r?.overallScore?.toString() || ", ", r?.overallRating || ", ", (r?.findings?.filter(f => f.priority === "Critical")?.length || 0).toString()];
   });
 
   // Summary table
@@ -345,7 +345,7 @@ async function generatePDF(profile, reports, selectedFrameworks) {
     doc.setFontSize(9);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(92, 96, 112);
-    doc.text(`Maturity: ${report.maturityLevel || "—"}`, margin + 30, y + 15);
+    doc.text(`Maturity: ${report.maturityLevel || ", "}`, margin + 30, y + 15);
     y += 22;
 
     // Executive summary
@@ -1036,7 +1036,7 @@ export default function AssessmentTool() {
               ARCReady Assessment Complete
             </div>
             <div style={{ color:"#fff", fontSize:20, fontWeight:800, marginBottom:4 }}>
-              {profile.company} — Control Self-Assessment
+              {profile.company}, Control Self-Assessment
             </div>
             <div style={{ color:"rgba(255,255,255,0.55)", fontSize:12 }}>
               {new Date().toLocaleDateString("en-ZA",{day:"numeric",month:"long",year:"numeric"})} · {selectedFWs.length} framework{selectedFWs.length>1?"s":""} assessed
